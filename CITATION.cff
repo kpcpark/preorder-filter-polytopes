@@ -1,0 +1,197 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, proof-free specification, exact Python verifier, or manuscript, please cite it using these metadata."
+type: software
+title: "Disproving Magic Positivity and Polymatroid Real-Rootedness Conjectures on Preorder-Filter Polytopes: Sharp Dimensional Thresholds, Rank-2 Independence-Base Bridges, and Cycle-Colored Permutations"
+version: "1.0.0"
+date-released: "2026-12-14"
+authors:
+  - family-names: "Lee"
+    given-names: "Yoon-Jong"
+    affiliation: "Independent Researcher"
+    email: "kpclee22@gmail.com"
+    orcid: "https://orcid.org/0009-0003-8085-8815"
+license: MIT
+doi: "10.5281/zenodo.25173029"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25173029"
+    description: "Zenodo archival Version DOI (v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25173028"
+    description: "Zenodo Concept DOI (always resolves to latest version)"
+repository-code: "https://github.com/kpcpark/preorder-filter-polytopes"
+url: "https://doi.org/10.5281/zenodo.25173028"
+keywords:
+  - preorder-filter polytopes
+  - generalized permutohedra
+  - Ehrhart polynomial
+  - h*-polynomial
+  - magic positivity
+  - real-rooted polynomials
+  - integral polymatroids
+  - matroid independence polytopes
+  - rank-two matroids
+  - draconian sequences
+  - cycle-colored permutations
+  - formal verification
+  - Lean 4
+  - Mathlib4
+references:
+  - type: article
+    title: "Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond"
+    authors:
+      - family-names: "Thawinrak"
+        given-names: "Warut"
+    year: 2026
+    doi: "10.48550/arXiv.2612.13314"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.13314v1"
+    url: "https://arxiv.org/abs/2612.13314"
+  - type: article
+    title: "Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart h*-polynomials"
+    authors:
+      - family-names: "Fu"
+        given-names: "Houshan"
+    year: 2026
+    doi: "10.48550/arXiv.2609.37439"
+    identifiers:
+      - type: other
+        value: "arXiv:2609.37439v2"
+    url: "https://arxiv.org/abs/2609.37439"
+  - type: article
+    title: "Luck and magic for Pitman-Stanley polytopes and parking functions"
+    authors:
+      - family-names: "Avila"
+        given-names: "Nicolas"
+      - family-names: "Ferroni"
+        given-names: "Luis"
+      - family-names: "Morales"
+        given-names: "Alejandro H."
+    year: 2026
+    doi: "10.48550/arXiv.2603.19194"
+    identifiers:
+      - type: other
+        value: "arXiv:2603.19194v2"
+    url: "https://arxiv.org/abs/2603.19194"
+  - type: article
+    title: "Permutohedra, Associahedra, and Beyond"
+    authors:
+      - family-names: "Postnikov"
+        given-names: "Alexander"
+    journal: "International Mathematics Research Notices"
+    volume: 2009
+    issue: 6
+    start: 1026
+    end: 1106
+    year: 2009
+    doi: "10.1093/imrn/rnn153"
+  - type: article
+    title: "On linear transformations preserving the Polya frequency property"
+    authors:
+      - family-names: "Brändén"
+        given-names: "Petter"
+    journal: "Transactions of the American Mathematical Society"
+    volume: 358
+    issue: 8
+    start: 3697
+    end: 3716
+    year: 2006
+    doi: "10.1090/S0002-9947-06-03856-6"
+  - type: conference-paper
+    title: "Submodular functions, matroids, and certain polyhedra"
+    authors:
+      - family-names: "Edmonds"
+        given-names: "Jack"
+    year: 1970
+    start: 69
+    end: 87
+    collection-title: "Combinatorial Structures and Their Applications"
+  - type: article
+    title: "Decompositions of rational convex polytopes"
+    authors:
+      - family-names: "Stanley"
+        given-names: "Richard P."
+    journal: "Annals of Discrete Mathematics"
+    volume: 6
+    start: 333
+    end: 342
+    year: 1980
+    doi: "10.1016/S0167-5060(08)70717-9"
+  - type: article
+    title: "A polytope related to empirical distributions, plane trees, parking functions, and the associahedron"
+    authors:
+      - family-names: "Pitman"
+        given-names: "Jim"
+      - family-names: "Stanley"
+        given-names: "Richard P."
+    journal: "Discrete & Computational Geometry"
+    volume: 27
+    issue: 4
+    start: 603
+    end: 634
+    year: 2002
+    doi: "10.1007/s00454-002-2776-6"
+  - type: article
+    title: "Examples and counterexamples in Ehrhart theory"
+    authors:
+      - family-names: "Ferroni"
+        given-names: "Luis"
+      - family-names: "Higashitani"
+        given-names: "Akihiro"
+    journal: "EMS Surveys in Mathematical Sciences"
+    year: 2024
+    doi: "10.4171/EMSS/86"
+  - type: article
+    title: "Matroids are not Ehrhart positive"
+    authors:
+      - family-names: "Ferroni"
+        given-names: "Luis"
+    journal: "Advances in Mathematics"
+    volume: 402
+    year: 2022
+    doi: "10.1016/j.aim.2022.108337"
+  - type: article
+    title: "Ehrhart polynomials of rank two matroids"
+    authors:
+      - family-names: "Ferroni"
+        given-names: "Luis"
+      - family-names: "Jochemko"
+        given-names: "Katharina"
+      - family-names: "Schröter"
+        given-names: "Benjamin"
+    journal: "Advances in Applied Mathematics"
+    volume: 141
+    year: 2022
+    doi: "10.1016/j.aam.2022.102410"
+  - type: article
+    title: "Valuative invariants for large classes of matroids"
+    authors:
+      - family-names: "Ferroni"
+        given-names: "Luis"
+      - family-names: "Schröter"
+        given-names: "Benjamin"
+    journal: "Journal of the London Mathematical Society"
+    volume: 110
+    issue: 3
+    year: 2024
+    doi: "10.1112/jlms.12984"
+  - type: conference-paper
+    title: "The Lean 4 Theorem Prover and Programming Language"
+    authors:
+      - family-names: "de Moura"
+        given-names: "Leonardo"
+      - family-names: "Ullrich"
+        given-names: "Sebastian"
+    collection-title: "Automated Deduction - CADE 28"
+    year: 2021
+    start: 625
+    end: 635
+  - type: conference-paper
+    title: "The Lean Mathematical Library"
+    authors:
+      - name: "The mathlib Community"
+    collection-title: "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)"
+    year: 2020
+    start: 367
+    end: 381

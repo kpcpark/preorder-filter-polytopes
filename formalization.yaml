@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "preorder-filter-polytopes"
+  description: "Lean 4.36.0 + Mathlib4 formalization resolving Conjecture 6.1, Conjecture 6.3, and the cycle-colored permutation integrality model of Problem 6.4 from Warut Thawinrak (arXiv:2612.13314v1): self-contained zero-axiom real convex-hull proof of Postnikov Theorem 11.3, universal magic boundary laws and n >= 2 Euler-characteristic c_{n-1} formula, infinite disproofs of Conjecture 6.1 across circulant C_n^(k) (odd k >= 3, n >= k+3), directed-acyclic upper-triangular reflexive 3-band path3_n (formula for n >= 4, disproof for n >= 6), and non-unit weighted products C_n^(3) u K_{1,1} (n >= 6, Y >= 2); sharp dimensional threshold proving Conjecture 6.1 completely for n in {1,2,3} (arbitrary m, y >= 1 via 15 S_3-orbits) and c_{n-1}(P_G) >= 0 for all n in {2,3,4,5} (m = n, y = 1 via 396 shadow tuples), pinning n = 6 as minimal; universal rank-2 matroid independence-base bridges (exact dim n, free-element s >= 2 and connected parallel-class increment 3 <= s lowering Fu's arXiv:2609.37439v2 threshold from c = 4 to 3), concrete 0/1 disproof I(M(3,561,600)) in R^{1164} and unconditional effective infinite family disproof for all a >= 10^{15} via I(M(3,a,a+29)); exact c in {0,1,2} Jacobi formulas, unconditional c = 0 Rodrigues-Rolle-Mobius real-rootedness, 6D C_6^(3) magic-failure vs h*-real-rootedness separation, and Problem 6.4 exact cycle-colored permutation integrality and geometric Minkowski-sum cube-augmentation law."
+  authors: ["Yoon-Jong Lee"]
+  responsible_maintainers: ["Yoon-Jong Lee"]
+  license: "MIT"
+sources:
+  - title: "Disproving Magic Positivity and Polymatroid Real-Rootedness Conjectures on Preorder-Filter Polytopes: Sharp Dimensional Thresholds, Rank-2 Independence-Base Bridges, and Cycle-Colored Permutations"
+    authors: ["Yoon-Jong Lee"]
+    id: "doi:10.5281/zenodo.25173029"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Primary formalization and companion self-contained manuscript (paper/Main.tex); archival Zenodo release v1.0.0 (Version DOI: 10.5281/zenodo.25173029; Concept DOI: 10.5281/zenodo.25173028). All headline theorem specifications are isolated in proof-free PreorderFilter/Statement.lean (576 lines, 8 explicit public Mathlib-only imports, SHA-256 bfb33d72d3cf65e7bc3eb6a219113d2c72222cdaa69399fbb68a7db53ff4c582) and proved verbatim in PreorderFilter/Master.lean."
+    license: "MIT"
+  - title: "Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond"
+    authors: ["Warut Thawinrak"]
+    id: "arXiv:2612.13314v1"
+    type: "preprint"
+    location: "Eqs. (1)/(7)-(10)/(22)/(32)/(44)/(47), Lemma 2.5, Theorem 1, Corollary 1.3, and Section 6 (Conjecture 6.1, Remark 6.2, Conjecture 6.3, Problem 6.4; pp. 24-25)"
+    relationship: "other"
+    note: "Primary source posing Conjecture 6.1, Conjecture 6.3, and Problem 6.4. This formalization disproves both Conjecture 6.1 and Conjecture 6.3 via universal infinite families, proves the sharp n <= 3 / n <= 5 / n = 6 dimensional threshold, and proves the Problem 6.4 cycle-colored permutation integrality model for T_k, S_k, and P_G(y) + [0,1]^n."
+    author_endorsement: "not-contacted"
+  - title: "Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart h*-polynomials"
+    authors: ["Houshan Fu"]
+    id: "arXiv:2609.37439v2"
+    type: "preprint"
+    location: "Rank-two matroid base polytopes B(M(4, 561, 600)) and B(M(4, a, a + 29))"
+    relationship: "background"
+    note: "Disproved Ferroni's conjecture for matroid base polytopes B(M) via non-effective Bessel asymptotics. Main Theorem 3 bridges base polytopes to full-dimensional 0/1 matroid independence polytopes I(M), lowers the parallel-class threshold from c = 4 to c = 3, and upgrades the non-effective limit into a 0-axiom effective certificate for all a >= 10^{15}."
+    author_endorsement: "not-contacted"
+  - title: "Luck and magic for Pitman-Stanley polytopes and parking functions"
+    authors: ["Nicolas Avila", "Luis Ferroni", "Alejandro H. Morales"]
+    id: "arXiv:2603.19194v2"
+    type: "preprint"
+    location: "Magic positivity of Pitman-Stanley polytopes and sufficiently large weight regimes"
+    relationship: "background"
+    note: "Establishes magic positivity for Pitman-Stanley polytopes and sufficiently large parameter regimes while leaving Conjecture 6.1 for arbitrary integer weights y_i >= 1 open."
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "doi:10.5281/zenodo.24960700"
+    relationship: "independent"
+    note: "Companion Lean 4 formalization of Ehrhart h*-polynomial real-rootedness for (132,213)-avoiding permutahedra, sharing Ehrhart real-rootedness and Laguerre/kernel certification methodology on an independent polytope family."
+classification:
+  arxiv: ["math.CO", "math.MG", "math.AC"]
+  msc2020: ["52B20", "05A15", "05B35", "26C10", "52B12"]
+status:
+  scope: "Complete proof of all five headline specifications and master theorems in PreorderFilter/Statement.lean (pinned Lean 4.36.0 + Mathlib4 v4.36.0 rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842, 13 acyclic Lean 4.36 module-header declaration modules + thin root barrel, 0 sorry, 0 custom axioms, verified by scripts/check_axioms.lean, scripts/specification_checks.lean, and sequential lake env leanchecker -v)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PreorderFilter.mainTheorem1Spec"
+      file: "PreorderFilter/Master.lean"
+      specification: "PreorderFilter.MainTheorem1Spec (PreorderFilter/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PreorderFilter.mainTheorem2Spec"
+      file: "PreorderFilter/Master.lean"
+      specification: "PreorderFilter.MainTheorem2Spec (PreorderFilter/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PreorderFilter.mainTheorem3Spec"
+      file: "PreorderFilter/Master.lean"
+      specification: "PreorderFilter.MainTheorem3Spec (PreorderFilter/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PreorderFilter.mainTheorem4Spec"
+      file: "PreorderFilter/Master.lean"
+      specification: "PreorderFilter.MainTheorem4Spec (PreorderFilter/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PreorderFilter.nonVacuitySpec"
+      file: "PreorderFilter/Master.lean"
+      specification: "PreorderFilter.NonVacuitySpec (PreorderFilter/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PreorderFilter.preorderFilterMaster"
+      file: "PreorderFilter/Master.lean"
+      specification: "Conjunction of MainTheorem1Spec through NonVacuitySpec (PreorderFilter/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PreorderFilter.universal_disproofs_and_cube_aug"
+      file: "PreorderFilter/Master.lean"
+      specification: "Universal infinite disproofs of Conjectures 6.1 and 6.3 and cube-augmentation magic positivity"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      tool_setup: "Human-directed proof exploration, Lean 4.36.0 formalization, pure-stdlib Zero-Float Python verification, and manuscript drafting under human soundness and specification control."
+  notes: "The human author directed problem selection, soundness constraints, line-by-line auditing of PreorderFilter/Statement.lean against the rendered PDF of arXiv:2612.13314v1, prior-art attribution (separating Ehrhart 1962, Stanley 1980, Postnikov 2009, Branden 2006, Edmonds 1970, Welsh 1976, Avila-Ferroni-Morales 2026, Houshan Fu 2026, and Thawinrak 2026), and explicit preservation of open boundaries."
+fidelity:
+  divergences: "PreorderFilter/Statement.lean matches arXiv:2612.13314v1 verbatim on genuine real convex-hull polytopes (convexHull R) and Edmonds integral polymatroids. Transparent conventions and scope boundaries documented in REVIEW_GUIDE.md Section 5: (1) path3_n is qualified strictly as a directed-acyclic (upper-triangular) reflexive relation (formula for n >= 4, disproof for n >= 6); (2) Laguerre inequality disproofs discharge final finite bounds via kernel decide over scaled Int fixed-point accumulators formally linked to exact rational derivatives; (3) preliminary exploratory scripts used for heuristic parameter discovery prior to exact verification are not shipped as proof evidence; (4) four open boundaries (n in {4,5} interior coefficients / m > n, uniform dilations y_i >= 2, unconditional c in {1,2} real-rootedness and minimal n < 1164 polymatroid counterexample, and direct bijection onto tau-parking words W_tau) are explicitly preserved."
+review:
+  status: "self-assessed"
+  reviewers: ["Yoon-Jong Lee"]
+  notes: "Self-assessed human specification review against arXiv:2612.13314v1 (REVIEW_GUIDE.md), automated fail-closed Tier 0/1a/1b/2/3 axiom, computability, and extended meta/IO/partial source checks (scripts/check_axioms.lean), machine-checked specification sanity checks (scripts/specification_checks.lean), sequential lake env leanchecker -v replay across all 13 declaration modules, and pure-stdlib Zero-Float exact Python verification (verify/test_verify.py). Not externally peer-reviewed."
+alignment:
+  namespace: "PreorderFilter"
+  statement_file: "PreorderFilter/Statement.lean"
+  master_file: "PreorderFilter/Master.lean"
+  statements:
+    - source: "Thawinrak arXiv:2612.13314v1 Lemma 2.5 / Eq. (1) / Conjecture 6.1: Zero-axiom Postnikov Theorem 11.3, universal boundary laws, and infinite disproofs (C_n^(k), path3_n, C_n^(3) u K_{1,1})"
+      lean: "PreorderFilter.MainTheorem1Spec / PreorderFilter.mainTheorem1Spec"
+      module: "PreorderFilter/Master.lean"
+      status: "proved"
+    - source: "Thawinrak arXiv:2612.13314v1 Conjecture 6.1 sharp dimensional threshold: n <= 3 positive (arbitrary m, y >= 1), n <= 5 c_{n-1} >= 0 (m = n, y = 1), minimal 6D c_5 = -1"
+      lean: "PreorderFilter.MainTheorem2Spec / PreorderFilter.mainTheorem2Spec"
+      module: "PreorderFilter/Master.lean"
+      status: "proved"
+    - source: "Thawinrak arXiv:2612.13314v1 Conjecture 6.3: Rank-2 Edmonds polymatroids, free-element & connected (s >= 3) independence-base bridges (extending Fu arXiv:2609.37439v2, c = 4 -> 3), I(M(3,561,600)) & all a >= 10^{15} disproofs"
+      lean: "PreorderFilter.MainTheorem3Spec / PreorderFilter.mainTheorem3Spec"
+      module: "PreorderFilter/Master.lean"
+      status: "proved"
+    - source: "Exact c in {0,1,2} J-formulas, c = 0 Rodrigues real-rootedness, 6D C_6^(3) magic-vs-real-rooted separation, and Problem 6.4 cycle-colored permutation integrality & cube-augmentation law"
+      lean: "PreorderFilter.MainTheorem4Spec / PreorderFilter.mainTheorem4Spec"
+      module: "PreorderFilter/Master.lean"
+      status: "proved"
+    - source: "Concrete kernel-verified non-vacuity witnesses NV1-NV5 across all model components"
+      lean: "PreorderFilter.NonVacuitySpec / PreorderFilter.nonVacuitySpec"
+      module: "PreorderFilter/Master.lean"
+      status: "proved"
+    - source: "Master conjunction and universal infinite-disproof & cube-augmentation summary"
+      lean: "PreorderFilter.preorderFilterMaster / PreorderFilter.universal_disproofs_and_cube_aug"
+      module: "PreorderFilter/Master.lean"
+      status: "proved"

@@ -1,0 +1,845 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\emergencystretch=2.2em
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Disproving Magic Positivity and Polymatroid Real-Rootedness Conjectures on Preorder-Filter Polytopes: Sharp Dimensional Thresholds, Rank-2 Independence-Base Bridges, and Cycle-Colored Permutations},
+  pdfauthor={Yoon-Jong Lee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\id}[1]{\textup{\texttt{#1}}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Ehr}{\operatorname{Ehr}}
+\newcommand{\Mag}{\operatorname{Mag}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\pathgraph}{\mathrm{path3}}
+
+\title{Disproving Magic Positivity and Polymatroid Real-Rootedness\\
+Conjectures on Preorder-Filter Polytopes:\\[3pt]
+{\Large Sharp Dimensional Thresholds, Rank-2 Independence--Base Bridges,\\
+and Cycle-Colored Permutations}}
+
+\author{
+  Yoon-Jong Lee\thanks{Email: \texttt{kpclee22@gmail.com}; ORCID: \url{https://orcid.org/0009-0003-8085-8815}. Archival Zenodo deposit: Concept DOI \url{https://doi.org/10.5281/zenodo.25173028} (v1.0.0: \url{https://doi.org/10.5281/zenodo.25173029}). Standalone Lean~4.36.0 + Mathlib4 formalization (all files carrying Lean~4.36 \texttt{module} headers), proof-free specification \texttt{PreorderFilter/Statement.lean} (576 lines, SHA-256 \texttt{bfb33d72d3cf65e7...}), line-by-line review guide \texttt{REVIEW\_GUIDE.md}, structured metadata \texttt{formalization.yaml}, and pure-stdlib Zero-Float exact Python verification suite at \url{https://github.com/kpcpark/preorder-filter-polytopes}.} \\
+  \small Independent Researcher
+}
+
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve both open conjectures and the integrality model of Problem~6.4 posed in Section~6 of Warut Thawinrak's preprint on preorder-filter polytopes (\texttt{arXiv:2612.13314v1}). First, we establish a self-contained, axiom-free proof of Postnikov's Theorem~11.3 directly on genuine real convex-hull generalized permutohedra $P_G(\mathbf{y}) = \sum_{i=1}^m y_i \Delta_{I_i}^0 \subset \R^n$, derive universal magic boundary laws including an Euler-characteristic formula for $c_{n-1}(P_G)$ ($n \ge 2$), and disprove Conjecture~6.1 across three infinite families: $k$-circulant graphs $C_n^{(k)}$ for all odd $k \ge 3$ and $n \ge k + 3$ (with exact boundary zero at $n = k + 2$), directed-acyclic upper-triangular reflexive $3$-band relations $\pathgraph_n$ for all $n \ge 6$ (via the exact formula $c_{n-1} = -(n-5)/6$ for all $n \ge 4$, proving transitivity in Theorem~1 cannot be relaxed to acyclicity), and non-unit weighted products $C_n^{(3)} \sqcup K_{1,1}$ for all $n \ge 6, Y \ge 2$. Second, we establish the sharp dimensional threshold: Conjecture~6.1 holds unconditionally for $n \in \{1, 2, 3\}$ (arbitrary $m, \mathbf{y} \ge 1$) and $c_{n-1}(P_G) \ge 0$ holds for all $n \in \{2, 3, 4, 5\}$ ($m = n, \mathbf{y} = \mathbf{1}$), pinning $n = 6$ ($c_5(P_{C_6^{(3)}}) = -1$) as minimal. Third, extending Houshan Fu's base-polytope obstructions (\texttt{arXiv:2609.37439v2}) via two universal rank-$2$ independence--base bridges that lower the parallel-class threshold from $c = 4$ to $3$, we disprove Conjecture~6.3 for full-dimensional $0/1$ integral polymatroids both concretely ($I(M(3, 561, 600)) \subset \R^{1164}$) and on an effective infinite family ($I(M(3, a, a+29))$ for all $a \ge 10^{15}$). Fourth, we prove exact $c \le 2$ Jacobi formulas, $c = 0$ real-rootedness, a $6$-dimensional separation between magic non-positivity and $h^*$-real-rootedness on $P_{C_6^{(3)}}$, and exact cycle-colored permutation formulas for $(k+1)!T_k$, $k!S_k$, and $n!\Mag_n(P_G(\mathbf{y}) + [0,1]^n)$ resolving Problem~6.4's integrality model. All results are machine-checked in Lean~4.36.0 + Mathlib4 (13 acyclic \texttt{module}-header files, 16,721 declaration lines plus 27-line barrel, 369 source / 391 kernel theorems, zero \texttt{sorry}, standard axioms).
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords.} Preorder-filter polytopes; generalized permutohedra; Ehrhart polynomial; $h^*$-polynomial; magic positivity; real-rooted polynomials; integral polymatroids; rank-two matroids; draconian sequences; cycle-colored permutations; Lean~4.
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 52B20, 05A15, 05B35; Secondary 26C10, 52B12.
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+Let $G = (L \sqcup R, E)$ be a finite bipartite graph with $|L| = m$, $|R| = n$, and right neighborhoods $I_i = N_G(\ell_i) \subseteq [n]$ for $i \in [m]$. Postnikov~\cite{Postnikov2009} introduced the generalized permutohedron
+\begin{equation}\label{eq:intro-PG}
+  P_G(\mathbf{y}) \coloneqq \sum_{i=1}^m y_i \Delta_{I_i}^0 \subset \R^n,
+  \qquad \Delta_I^0 \coloneqq \conv(\{\mathbf{0}\} \cup \{\mathbf{e}_k : k \in I\}),
+\end{equation}
+and proved~\cite[Theorem~11.3]{Postnikov2009} that for every $\mathbf{y} \in \Z_{\ge 0}^m$, its integer lattice-point count is governed by the set $D(G)$ of $G$-draconian sequences. Writing the Ehrhart polynomial $\Ehr(P, t) = |t \cdot P \cap \Z^n|$ of a $d$-dimensional lattice polytope $P \subset \R^n$ in the magic basis,
+\begin{equation}\label{eq:intro-magic}
+  \Ehr(P, t) = \sum_{i=0}^d c_i\, t^i (1 + t)^{d - i},
+  \qquad \Mag_d(P, w) \coloneqq (1 - w)^d \Ehr\!\left(P, \frac{w}{1 - w}\right) = \sum_{i=0}^d c_i w^i,
+\end{equation}
+$P$ is called \emph{magic positive} if $c_i \ge 0$ for all $0 \le i \le d$. By a theorem of Br\"and\'en~\cite[Theorem~4.2]{Branden2006} (see also Ferroni and Higashitani~\cite{FerroniHigashitani2024}), magic positivity implies that the Ehrhart $h^*$-polynomial $h^*(P, t)$ has only real (nonpositive) roots, and hence its coefficients are unimodal and ultra-log-concave.
+
+In a recent preprint, Thawinrak~\cite{Thawinrak2026} studied \emph{preorder-filter polytopes} $Q_\tau(\mathbf{1}, \mathbf{v})$ associated with a transitive preorder $\tau$ on $[n]$ and proved that $Q_\tau(\mathbf{1}, \mathbf{v})$ is always magic positive~\cite[Theorem~1]{Thawinrak2026} by constructing an explicit positive magic expansion using polynomials $T_k(w)$ and $S_k(w; v)$ (\cite[Eqs.~(22), (32), (44), (47)]{Thawinrak2026}). In Section~6 (\emph{pp.~24--25}), Thawinrak posed three central open problems:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Conjecture~6.1 (\cite[p.~24]{Thawinrak2026}):} If $G$ is \emph{any} bipartite graph on $m$ left vertices such that $\mathbf{1} \in P_G \coloneqq P_G(\mathbf{1})$, is $P_G(\mathbf{y})$ magic positive for all integers $y_1, \dots, y_m \ge 1$? (Contrast \cite[Remark~6.2]{Thawinrak2026}, where $\mathbf{1} \notin \Delta_{[n]}^0$ and $c_1(\Delta_{[n]}^0) = -\sum_{r=2}^n \frac{r-1}{r} < 0$.)
+  \item \textbf{Conjecture~6.3 (\cite[p.~24]{Thawinrak2026}):} Does every Edmonds integral polymatroid $P \subset \R^n$ have a real-rooted $h^*$-polynomial $h^*(P, t)$?
+  \item \textbf{Problem~6.4 (\cite[p.~25]{Thawinrak2026}):} Give a direct combinatorial interpretation of why the scaled magic coefficients $n!\, c_i$ are nonnegative integers, extending to $Q_\tau(\mathbf{1}, \mathbf{v})$ and cube-augmented polytopes $P_G(\mathbf{y}) + [0, 1]^n$.
+\end{enumerate}
+
+In this paper, we simultaneously \emph{disprove} both Conjecture~6.1 and Conjecture~6.3 via explicit infinite families, determine the exact minimal failure dimension for Conjecture~6.1, separate magic positivity from $h^*$-real-rootedness inside $\mathbf{1} \in P_G$ at dimension $6$, and prove an exact cycle-colored permutation model discharging the integrality and positivity core of Problem~6.4. Every result is formally verified end-to-end in Lean~4.36.0 + Mathlib4~\cite{demoura2021,mathlib2020} directly on genuine real convex-hull polytopes and Edmonds polymatroids.
+
+\subsection{Summary of main results}\label{subsec:summary}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Self-contained Postnikov bridge and infinite disproofs of Conjecture~6.1 (Theorem~\ref{thm:main1}, Section~\ref{sec:main1}).}
+  We first prove from scratch (zero external axioms) that $P_G(\mathbf{y})$ equals the Edmonds polymatroid polytope $P_{f_{G,\mathbf{y}}}$ and satisfies Postnikov's Theorem~11.3 via cut-sum $w$-regular spanning trees. We then prove the exact magic inversion~\eqref{eq:intro-magic} and universal boundary laws: $c_0 = 1$, $c_1 = \sum_{i=1}^m y_i H_{|I_i|} - n$ (always $\ge 0$ when $\mathbf{1} \in P_G$ and $y_i \ge 1$), and for every $n \ge 2$, $m = n$, $\mathbf{y} = \mathbf{1}$ with $\mathbf{1} \in P_G$, $c_n(P_G) = 0$ together with the topological Euler-characteristic formula
+  \[
+    c_{n-1}(P_G) = (-1)^n \sum_{i=1}^n \sum_{a=2}^{|I_i|} \frac{1}{a(a-1)}
+      \sum_{\substack{S \subseteq [n]\setminus\{i\} \\ a \mathbf{e}_i + \mathbf{1}_S \in D(G)}} (-1)^{|S|}.
+  \]
+  Evaluating this formula yields three infinite disproofs of Conjecture~6.1:
+  (i) for every $k$-circulant graph $C_n^{(k)}$ ($2 \le k < n$), $c_{n-1}(P_{C_n^{(k)}}) = 1 + \frac{(-1)^k}{k}\binom{n-2}{k-1}$, giving an exact boundary zero at $n = k + 2$ and disproof for every odd $k \ge 3$ and every $n \ge k + 3$ (in particular $c_{n-1}(P_{C_n^{(3)}}) = -\frac{n(n-5)}{6}$ and $c_5(P_{C_6^{(3)}}) = -1$);
+  (ii) for the directed-acyclic (upper-triangular) reflexive $3$-band relation $\pathgraph_n$ ($I_i = \{r : i \le r < \min(n, i+3)\}$), $c_{n-1}(P_{\pathgraph_n}) = -\frac{n-5}{6}$ for all $n \ge 4$ (positive at $n = 4$, zero at $n = 5$), disproving Conjecture~6.1 for all $n \ge 6$ (minimal $15$-edge $\pathgraph_6$ with $c_5 = -1/6$) and proving that transitivity in~\cite[Theorem~1]{Thawinrak2026} cannot be relaxed to directed acyclicity;
+  and (iii) for the non-unit weighted product $C_n^{(3)} \sqcup K_{1,1}$ with $\mathbf{y} = (1,\dots,1,Y)$, $c_n = -(Y-1)\frac{n(n-5)}{6} < 0$ for all $n \ge 6, Y \ge 2$.
+
+  \item \textbf{Sharp dimensional threshold for Conjecture~6.1 (Theorem~\ref{thm:main2}, Section~\ref{sec:main2}).}
+  Conjecture~6.1 holds unconditionally in dimensions $n \in \{1, 2, 3\}$ for arbitrary $m \ge 1$ and arbitrary integer weights $y_1, \dots, y_m \ge 1$ (proved by eliminating empty neighborhoods and reducing all $51$ minimal Hall bases in dimension $3$ to $15$ $S_3$-orbits with nonnegative shifted polynomials). Moreover, for every $n \in \{2, 3, 4, 5\}$ ($m = n, \mathbf{y} = \mathbf{1}, \mathbf{1} \in P_G$), $c_{n-1}(P_G) \ge 0$ (certified exhaustively over all $25 + 371 = 396$ sorted vertex-shadow tuples, $259$ Hall-valid, minimum $0$). Combined with $c_5(P_{C_6^{(3)}}) = -1$, this pins $n = 6$ as the exact minimal dimension (for $m = n, \mathbf{y} = \mathbf{1}$) where $c_{n-1}(P_G) < 0$.
+
+  \item \textbf{Universal rank-$2$ independence--base bridges and concrete + effective infinite disproofs of Conjecture~6.3 (Theorem~\ref{thm:main3}, Section~\ref{sec:main3}).}
+  For every loopless rank-$2$ matroid $M$ with $s \ge 2$ parallel classes of sizes $c_1, \dots, c_s$ ($\sum c_\ell = n$), we prove Edmonds polymatroid validity, exact Ehrhart degree $\deg \Ehr(I(M), t) = n$, the closed form
+  \[
+    [t^r] h^*(I(M), t) = \binom{n + 1}{2r} - \sum_{\ell=1}^s \sum_{i=0}^{r-1} \binom{c_\ell + 1}{2r - i}\binom{n - c_\ell}{i},
+  \]
+  and two universal bridges linking full-dimensional $0/1$ independence polytopes $I(M) \subset \R^n$ to codimension-$1$ matroid base polytopes $B(M')$: the free-element bridge ($s \ge 2$, exact degree $n$): $h^*(I(M), t) = h^*(B(M \cup \{e_0\}), t) + t$; and the connected parallel-class increment bridge ($s \ge 3$, exact degree $n$):
+  \[
+    h^*(I(M), t) = h^*(B(M^{+\ell_0}), t) + \sum_{j=0}^{c_{\ell_0}} \binom{c_{\ell_0} + 1}{j + 1}\binom{n - c_{\ell_0} - 1}{j} t^{j + 1}.
+  \]
+  Building explicitly on—while strictly separating from—Houshan Fu's base-polytope disproofs~\cite{Fu2026} (which study solely $B(M)$ at $c = 4$ via non-effective Bessel asymptotics), our connected bridge transfers non-real-rootedness to full-dimensional $0/1$ integral polymatroids $I(M)$ while lowering the parallel-class threshold from $c = 4$ to $c = 3$, and our unsigned triangle-inequality Laguerre certificate proves non-real-rootedness concretely for $I(M(3, 561, 600)) \subset \R^{1164}$ ($K = 46, z = 481$) and unconditionally for every $a \ge 10^{15}$ via $I(M(3, a, a + 29)) \subset \R^{2a+32}$ ($K = 38, z = 290$).
+
+  \item \textbf{Small-class formulas, $6$D magic-vs-real-rooted separation, and Problem~6.4 cycle-colored permutations (Theorem~\ref{thm:main4} and Proposition~\ref{prop:nv}, Section~\ref{sec:main4}).}
+  We establish exact $c \in \{0, 1, 2\}$ formulas expressing $h^*(I(M(c, a, b)), t)$ in terms of Jacobi polynomials $J_{a,b}(t) = \sum_{j=0}^a \binom{a}{j}\binom{b}{j} t^j$, prove unconditional $c = 0$ real-rootedness via Rodrigues' identity, iterated Rolle's theorem, and M\"obius pullback, and exhibit an explicit $6$D separation inside $\mathbf{1} \in P_G$: $P_{C_6^{(3)}}$ fails magic positivity ($c_5 = -1$) yet $h^*(P_{C_6^{(3)}}, t) = 1 + 659t + 9567t^2 + 20651t^3 + 8506t^4 + 456t^5$ is strictly real-rooted. Finally, we prove exact cycle-colored permutation identities for $(k+1)!T_k(w)$, $k!S_k(w; v)$, the geometric Minkowski-sum equivalence $P_{G \sqcup I_n}(\mathbf{y}, \mathbf{1}) = P_G(\mathbf{y}) + [0, 1]^n$, exact $n!$-integrality of $n!\Mag_n(P_G(\mathbf{y}) + [0, 1]^n, w)$, and unconditional magic positivity of every cube-augmented polytope, backed by five non-vacuity kernel witnesses $\mathrm{NV1}$--$\mathrm{NV5}$.
+\end{enumerate}
+
+\subsection{Related work}\label{subsec:related}
+
+Our results sit at the intersection of three literatures while preserving explicit structural boundaries between adjacent polytope classes.
+
+\paragraph{Generalized permutohedra and magic positivity.}
+Ehrhart~\cite{Ehrhart1962} and Stanley~\cite{Stanley1980} established the polynomiality and $h^*$-nonnegativity of lattice-point enumerators (see Beck and Robins~\cite{BeckRobins2015} for a modern monograph). Order and chain polytopes of posets were introduced by Stanley~\cite{Stanley1986}, while Pitman and Stanley~\cite{PitmanStanley2002} introduced the Pitman--Stanley polytope $\Pi_n(\mathbf{a})$ linking parking functions and empirical distributions. Postnikov~\cite{Postnikov2009} and Postnikov, Reiner, and Williams~\cite{PRW2008} unified these families inside generalized permutohedra $P_G(\mathbf{y})$, prompting Castillo and Liu~\cite{CastilloLiu2018} to conjecture Ehrhart positivity for all generalized permutohedra—subsequently refuted by Ferroni~\cite{Ferroni2022Aim}. On the $h^*$-side, Br\"and\'en~\cite{Branden2006,Branden2015} formalized magic positivity (and $\gamma$-positivity; cf.\ Athanasiadis~\cite{Athanasiadis2018} and Stanley~\cite{Stanley1989}) as a powerful sufficient condition for real-rootedness of $h^*(P, t)$. Avila, Ferroni, and Morales~\cite{AFM2026} recently proved magic positivity for Pitman--Stanley polytopes and sufficiently large parameter regimes, and Thawinrak~\cite{Thawinrak2026} proved magic positivity for all preorder-filter polytopes $Q_\tau(\mathbf{1}, \mathbf{v})$ while leaving Conjecture~6.1 (general bipartite $P_G(\mathbf{y})$ with $\mathbf{1} \in P_G$) and Problem~6.4 open. Theorems~\ref{thm:main1} and~\ref{thm:main2} draw the sharp boundary: Conjecture~6.1 holds for $n \le 3$ and $c_{n-1} \ge 0$ for $n \le 5$, but fails universally from $n = 6$ onward even for directed-acyclic reflexive relations.
+
+\paragraph{Matroid polytopes, integral polymatroids, and $h^*$-real-rootedness.}
+Edmonds~\cite{Edmonds1970} and Welsh~\cite{Welsh1976} founded the polyhedral theory of integral polymatroids $P_f$ and matroid independence/base polytopes $I(M), B(M)$. Volumes and Ehrhart polynomials of matroid base polytopes were analyzed by Katzman~\cite{Katzman2005}, De Loera, Haws, and K\"oppe~\cite{DLHK2009}, Ardila, Benedetti, and Doker~\cite{ABD2010}, Ferroni~\cite{Ferroni2022Dcg} (minimal matroids), Ferroni, Jochemko, and Schr\"oter~\cite{FJS2022} (rank-$2$ matroids), and Ferroni and Schr\"oter~\cite{FerroniSchroter2024} (valuative invariants); see Ferroni and Higashitani~\cite{FerroniHigashitani2024} for a comprehensive survey of counterexamples in Ehrhart theory. Ferroni conjectured that every matroid \emph{base} polytope $B(M)$ has a real-rooted $h^*$-polynomial. In November~2026, Houshan Fu~\cite{Fu2026} (\texttt{arXiv:2609.37439v2}) disproved Ferroni's base-polytope conjecture using rank-$2$ base polytopes $B(M(4, 561, 600))$ and $B(M(4, a, a+29))$ via non-effective Bessel asymptotics, without addressing full-dimensional matroid independence polytopes $I(M)$ or Edmonds polymatroids $P_f$. Thawinrak~\cite[Conjecture~6.3]{Thawinrak2026} posed real-rootedness for all integral polymatroids $P_f \subset \R^n$ (which contain $\mathbf{0}$ and include $I(M)$ and $P_G(\mathbf{y})$, whereas $B(M) \subset \{\sum x_i = r\}$ has codimension $\ge 1$). Theorem~\ref{thm:main3} bridges $B(M)$ to full-dimensional $0/1$ $I(M)$, lowers the parallel-class threshold from $c = 4$ to $c = 3$, and replaces non-effective Bessel limits with an effective, zero-axiom rational certificate valid for all $a \ge 10^{15}$.
+
+\paragraph{Machine-checked formalization.}
+Every theorem and finite certificate in this paper is machine-checked in Lean~4.36.0~\cite{demoura2021} with Mathlib4~\cite{mathlib2020} against the single proof-free specification file \id{PreorderFilter/Statement.lean} (576 lines, 8 explicit Mathlib-only imports), audited by fail-closed isolation, computability, extended static source guards, structured \id{formalization.yaml} v0.4 metadata, sequential \id{lake env leanchecker -v} replay, and a pure-stdlib Zero-Float Python verification suite.
+
+\paragraph{Organization.}
+Section~\ref{subsec:overview} presents the proof overview, notation table, concrete worked example, and two figures (module dependency DAG and Conjecture~6.1 phase diagram). Section~\ref{sec:prelim} records formal definitions and attribution boundaries. Sections~\ref{sec:main1}, \ref{sec:main2}, \ref{sec:main3}, and~\ref{sec:main4} provide complete self-contained proofs of Theorems~\ref{thm:main1}, \ref{thm:main2}, \ref{thm:main3}, and~\ref{thm:main4} together with Proposition~\ref{prop:nv}. Section~\ref{sec:verification} details the Lean~4.36.0 verification architecture, Python suite, AI-assistance disclosure, Manuscript-to-Lean conventions, and four preserved open problems.
+
+\subsection{Proof overview}\label{subsec:overview}
+
+Four algebraic-combinatorial mechanisms drive the proofs across our $13$ acyclic Lean~4.36.0 modules (Figure~\ref{fig:dag}).
+First, to prove Postnikov's Theorem~11.3 directly on the real convex hull $P_G(\mathbf{y})$ without external axioms, we show $P_G(\mathbf{y}) = P_{f_{G,\mathbf{y}}}$ directly over $\R$ via submodular coordinate peeling and reduce integer lattice-point enumeration to counting weight-cloned draconian sequences $D(H)$; rather than formalizing an iterative stepping-stone pivot loop, we assign exponentially separated weights $w(e_k) = 3^k$ and choose a minimum-weight spanning tree with prescribed left degrees via \id{Finset.exists\_min\_image}, obtaining a one-step cycle-swap contradiction from cut-sum flows.
+Second, expanding $\Mag_n(P_G, w)$ via rising binomials reveals that for $m = n, \mathbf{y} = \mathbf{1}, \mathbf{1} \in P_G$, all draconian vectors with $\sum a_i = n$ cancel at $w^n$ ($c_n = 0$), while the $w^{n-1}$ coefficient collapses into a sum over single-vertex shadows $I_j \setminus I_i$, yielding both closed-form infinite disproofs ($C_n^{(k)}$, $\pathgraph_n$; Figure~\ref{fig:phase}) and a finite $396$-tuple certificate for $n \in \{4, 5\}$ alongside a $15$-orbit $S_3$-symmetry proof for $n \le 3$.
+Third, for loopless rank-$2$ matroids, disjoint-complement lattice counting on $I(M)$ and $B(M)$ yields an exact Chu--Vandermonde $h^*$-formula whose single-class increment difference is a degree-$\le c + 1$ polynomial; for $c = 3$ ($s = 3$), the subtracted size-$3$ parallel-class term $C_k$ is supported only at $r \in \{1, 2, 3\}$ and negligible in the reciprocal tail, enabling an unsigned triangle-inequality tail bound $|c_k| \le 3 U_k + C_k / (\binom{b+1}{M_0} d^{2k})$ (free of unproved sign assumptions) that certifies Laguerre violations $(Q'(z))^2 < Q(z) Q''(z)$ via pure-integer fixed-point arithmetic at $K = 46$ (concrete) and $K = 38$ ($\forall a \ge 10^{15}$).
+Fourth, for Problem~6.4, partitioning $\pi \in S_{k}$ by the cycle containing the last element yields a universal cycle-sum recurrence matching the three-term recurrence of $S_k(w; v)$ and sum-swap recurrence of $T_k(w)$, while Boolean M\"obius inversion establishes a Positive Draconian Cube-Augmentation Law lifting $S_k$ to $P_G(\mathbf{y}) + [0, 1]^n$.
+
+\begin{table}[htbp]
+\centering
+\caption{Compact notation aligned one-to-one with \id{PreorderFilter/Statement.lean} and \id{REVIEW\_GUIDE.md}.}\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+Symbol & Lean Identifier (\id{Statement.lean}) & Meaning and Domain \\
+\midrule
+$G = (L \sqcup R, E),\, I_i$ & \id{BipartiteGraph} (\id{L110}) & Bipartite graph, $m$ left / $n$ right vertices, $I_i \subseteq \mathrm{Fin}\,n$ \\
+$\Delta_I^0,\, P_G(\mathbf{y})$ & \id{coordSimplex}, \id{minkowskiPolytope} (\id{L119--129}) & Real convex-hull simplex and $\sum_{i=1}^m y_i \Delta_{I_i}^0 \subset \R^n$ \\
+$D(G),\, \Ehr(P_G(\mathbf{y}), t)$ & \id{draconianFinset}, \id{pgEhrhartPoly} (\id{L159--174}) & $G$-draconian sequences and Postnikov Ehrhart polynomial \\
+$\Mag_d(p, w),\, c_{n-1}$ & \id{magicPoly}, \id{IsMagicPositive}, \id{cNm1Formula} & Magic polynomial, nonnegativity, and $c_{n-1}$ formula \\
+$C_n^{(k)},\, \pathgraph_n,\, G \sqcup I_n$ & \id{circulantGraph}, \id{acyclicBand3Graph}, \id{cubeAugGraph} & Circulant, upper-triangular $3$-band, and cube-augmented graph \\
+$P_f,\, I(M),\, B(M)$ & \id{IntegralPolymatroid}, \id{rank2IndepPolytope}, \id{rank2BasePolytope} & Edmonds polymatroid and rank-$2$ independence / base polytopes \\
+$h^*(P, t),\, J_{a,b}(t)$ & \id{hStarPoly}, \id{IsRealRooted}, \id{jacobiHypergeom} & $h^*$-polynomial, anti-vacuous real-rootedness, $\sum \binom{a}{j}\binom{b}{j} t^j$ \\
+$T_k,\, S_k,\, \cyc(\pi)$ & \id{thawinrakT}, \id{thawinrakS}, \id{cyclePolyT}, \id{cyclePolyS} & Thawinrak magic blocks and cycle-colored permutation polynomials \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[Worked example: $C_6^{(3)}$, $\pathgraph_6$, $I(M(2,3))$, and Problem~6.4]\label{ex:worked}
+At $n = 6$, the $3$-circulant $C_6^{(3)}$ ($I_i = \{i, i+1, i+2\} \bmod 6$, $18$ edges) satisfies $\mathbf{1} \in P_{C_6^{(3)}}$ and has $|D(C_6^{(3)})| = 666$ draconian sequences. Its exact Ehrhart values for $t = 0, 1, \dots, 6$ are $[1, 666, 14208, 106156, 476505, 1580706, 4290496]$, giving
+\[
+  \Mag_6(P_{C_6^{(3)}}, w) = 1 + 5w + \frac{157}{12}w^2 + \frac{257}{12}w^3 + \frac{95}{6}w^4 - w^5,
+  \qquad c_5 = -1 < 0,\quad c_6 = 0,
+\]
+which refutes Conjecture~6.1. Yet its $h^*$-polynomial is $h^*(P_{C_6^{(3)}}, t) = 1 + 659t + 9567t^2 + 20651t^3 + 8506t^4 + 456t^5$, whose signs at $(-20, -3, -1, -1/5, -1/20, 0)$ alternate strictly as $(-, +, -, +, -, +)$, proving real-rootedness despite magic failure. Removing wrap-around edges yields the $15$-edge directed-acyclic reflexive relation $\pathgraph_6$, which still fails Conjecture~6.1 with $c_5(P_{\pathgraph_6}) = -1/6$, whereas $\pathgraph_4$ ($c_3 = +1/6$) and $\pathgraph_5$ ($c_4 = 0$) remain nonnegative. On the polymatroid side, $I(M(2, 3)) \subset \R^5$ has $h^*(I(M(2,3)), t) = J_{2,3}(t) = 1 + 6t + 3t^2$ (real-rooted with discriminant $24 > 0$). Finally, for Problem~6.4 at $k = 3$, $4!\, T_3(w) = 6w + 9w^2 + 6w^3 = \id{cyclePolyT}(3)$, $3!\, S_3(w; 2) = 4w + 16w^2 + 24w^3 = \id{cyclePolyS}(2, 3)$, and adding the unit cube $[0, 1]^6$ to $P_{C_6^{(3)}}$ restores unconditional magic positivity: $\Mag_6(P_{C_6^{(3)}} + [0,1]^6, w) = \sum_{\mathbf{k} \in D(C_6^{(3)})} \prod_{i=1}^6 S_{k_i}(w; 1) \ge 0$.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=0.87cm, y=0.84cm,
+  mod/.style={draw=black, rounded corners=2pt, minimum width=1.84cm, minimum height=0.66cm, inner xsep=2.2pt, align=center, font=\fontsize{5.8}{6.8}\selectfont\ttfamily, fill=white},
+  spec/.style={mod, very thick, fill=black!8},
+  mast/.style={mod, very thick, double, fill=black!6},
+  arr/.style={-{Stealth[length=4.5pt]}, semithick, draw=black!80}
+]
+  \node[spec] (Statement)        at (0.0,  0.0) {Statement\\[-1pt]\tiny (Mod 0, 576L)};
+  \node[mod]  (Boundaries)       at (8.1,  0.0) {Boundaries\\[-1pt]\tiny (Mod 9, 1089L)};
+  \node[mod]  (Problem64)        at (10.8, 0.0) {Problem64\\[-1pt]\tiny (Mod 10, 1226L)};
+  \node[mod]  (CubeAug)          at (13.5, 0.0) {CubeAug\\[-1pt]\tiny (Mod 11, 1574L)};
+  \node[mast] (Master)           at (16.0, 0.0) {Master\\[-1pt]\tiny (Mod 12, 114L)};
+  \node[mod]  (TreeFlow)         at (2.7,  2.5) {TreeFlow\\[-1pt]\tiny (Mod 1, 805L)};
+  \node[mod]  (Postnikov)        at (5.4,  2.5) {Postnikov\\[-1pt]\tiny (Mod 2, 1922L)};
+  \node[mod]  (MagicDisproof)    at (8.1,  2.5) {MagicDisproof\\[-1pt]\tiny (Mod 3, 1842L)};
+  \node[mod]  (MagicShadows)     at (10.8, 2.5) {MagicShadows\\[-1pt]\tiny (Mod 4, 588L)};
+  \node[mod]  (MagicSharp)       at (13.5, 2.5) {MagicSharp\\[-1pt]\tiny (Mod 5, 1732L)};
+  \node[mod]  (Rank2Bridge)      at (2.7, -2.5) {Rank2Bridge\\[-1pt]\tiny (Mod 6, 2409L)};
+  \node[mod]  (LaguerreDisproof) at (5.4, -2.5) {LaguerreDisproof\\[-1pt]\tiny (Mod 7, 1740L)};
+  \node[mod]  (InfiniteFamily)   at (8.1, -2.5) {InfiniteFamily\\[-1pt]\tiny (Mod 8, 1104L)};
+
+  \node[font=\scriptsize\bfseries, anchor=west] at (1.5, 3.25) {Conjecture 6.1 Track (Main Theorems 1 \& 2)};
+  \node[font=\scriptsize\bfseries, anchor=west] at (1.5,-3.25) {Conjecture 6.3 Track (Main Theorem 3)};
+  \node[font=\scriptsize\bfseries, anchor=west, fill=white, inner sep=1pt] at (9.3,-0.92) {Boundaries, 6D Sep.\ \& Prob.\ 6.4 (Thm.\ 4)};
+
+  \draw[arr] (Statement) -- (Postnikov);
+  \draw[arr] (TreeFlow) -- (Postnikov);
+  \draw[arr] (Postnikov) -- (MagicDisproof);
+  \draw[arr] (MagicDisproof) -- (MagicShadows);
+  \draw[arr] (MagicShadows) -- (MagicSharp);
+  \draw[arr] (Statement) -- (Rank2Bridge);
+  \draw[arr] (Rank2Bridge) -- (LaguerreDisproof);
+  \draw[arr] (LaguerreDisproof) -- (InfiniteFamily);
+  \draw[arr] (LaguerreDisproof) -- (Boundaries);
+  \draw[arr] (MagicDisproof) -- (Boundaries);
+  \draw[arr] (MagicSharp) -- (Boundaries);
+  \draw[arr] (Boundaries) -- (Problem64);
+  \draw[arr] (Problem64) -- (CubeAug);
+  \draw[arr] (MagicSharp) -- (Master);
+  \draw[arr] (InfiniteFamily) -| (Master.south);
+  \draw[arr] (CubeAug) -- (Master);
+\end{tikzpicture}
+\caption{Acyclic $13$-module Lean~4.36.0 dependency architecture in namespace \id{PreorderFilter} ($16{,}721$ declaration lines plus $27$-line thin barrel \id{PreorderFilter.lean}). Module~0 (\id{Statement.lean}, $576$L) uses Mathlib-only imports and contains zero proofs.}\label{fig:dag}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.22cm, y=0.66cm, font=\scriptsize]
+  \fill[black!7]  (1.0, -6.5) rectangle (3.5, 1.5);
+  \fill[black!3]  (3.5, -6.5) rectangle (5.5, 1.5);
+  \draw[dashed, black!50] (3.5, -6.5) -- (3.5, 1.5);
+  \draw[dashed, black!70] (5.5, -6.5) -- (5.5, 1.5);
+
+  \draw[-{Stealth[length=4pt]}, semithick] (0.7, 0) -- (9.6, 0) node[right] {$n$};
+  \draw[-{Stealth[length=4pt]}, semithick] (1.0, -6.6) -- (1.0, 1.8) node[above] {$c_{n-1}(P_G)$};
+
+  \foreach \y in {-6,-5,-4,-3,-2,-1,1} {
+    \draw[black!15] (1.0, \y) -- (9.3, \y);
+    \draw (0.93, \y) -- (1.07, \y) node[left=3pt] {$\y$};
+  }
+  \node[left=3pt] at (0.93, 0) {$0$};
+  \foreach \n in {1,2,3,4,5,6,7,8,9} {
+    \draw (\n, -0.10) -- (\n, 0.10);
+    \node[below=3pt, fill=white, inner sep=1pt] at (\n, -6.55) {$\n$};
+  }
+
+  \node[align=center, font=\tiny, fill=white, inner sep=1.5pt] at (2.25, -4.4)
+    {$n \le 3$\\all $m,\mathbf{y}\ge 1$\\magic positive\\(15 $S_3$-orbits)};
+  \node[align=center, font=\tiny, fill=white, inner sep=1.5pt] at (4.5, -4.4)
+    {$n \in \{4,5\}$\\$c_{n-1}\ge 0$\\(396 shadows)\\($m{=}n,\mathbf{y}{=}\mathbf{1}$)};
+  \node[anchor=west, align=left, font=\tiny, fill=white, inner sep=1.5pt] at (5.68, 1.18)
+    {$n \ge 6$: sharp Conjecture 6.1 failure ($c_{n-1} < 0$)};
+
+  \draw[thick, black]
+    (4, 0.6667) -- (5, 0.0) -- (6, -1.0) -- (7, -2.3333) -- (8, -4.0) -- (9, -6.0);
+  \foreach \x/\y in {4/0.6667, 5/0.0, 6/-1.0, 7/-2.3333, 8/-4.0, 9/-6.0} {
+    \fill[black] (\x, \y) circle (2.2pt);
+  }
+  \node[anchor=south, fill=white, inner sep=1pt] at (4.0, 0.85) {$C_4^{(3)}: +\tfrac{2}{3}$};
+  \node[anchor=north east, fill=white, inner sep=1pt] at (5.92, -1.42) {$C_6^{(3)}: -1$};
+  \node[anchor=east, fill=white, inner sep=1pt] at (8.38, -5.85) {$C_n^{(3)}: -\tfrac{n(n-5)}{6}$};
+
+  \draw[thick, black!65, densely dashed]
+    (4, 0.1667) -- (5, 0.0) -- (6, -0.1667) -- (7, -0.3333) -- (8, -0.5) -- (9, -0.6667);
+  \foreach \x/\y in {4/0.1667, 5/0.0, 6/-0.1667, 7/-0.3333, 8/-0.5, 9/-0.6667} {
+    \fill[white, draw=black, semithick] (\x, \y) circle (2.2pt);
+  }
+  \node[anchor=west, fill=white, inner sep=1pt] at (6.95, -1.02) {$\pathgraph_n: -\tfrac{n-5}{6}$};
+  \node[anchor=north east, fill=white, inner sep=1pt] at (4.92, -0.32) {$n{=}5$ zero};
+\end{tikzpicture}
+\caption{Sharp dimensional phase diagram for Conjecture~6.1 ($n = 1, \dots, 9$): unconditional magic positivity for $n \le 3$ (all $m, \mathbf{y} \ge 1$), universal nonnegativity $c_{n-1}(P_G) \ge 0$ for $n \in \{4, 5\}$ ($m = n, \mathbf{y} = \mathbf{1}$), exact boundary zero at $n = 5$, and sharp onset of $c_{n-1} < 0$ at $n = 6$ for both $C_n^{(3)}$ and directed-acyclic $\pathgraph_n$.}\label{fig:phase}
+\end{figure}
+
+% =====================================================================
+\section{Preliminaries, Formal Definitions, and Attribution Scope}\label{sec:prelim}
+% =====================================================================
+
+We adopt the exact notation of Thawinrak~\cite{Thawinrak2026} (\texttt{arXiv:2612.13314v1}) and \id{PreorderFilter/\allowbreak Statement.lean}.
+
+\begin{definition}[Generalized permutohedra, draconian sequences, and magic / $h^*$-polynomials]\label{def:pg-magic}
+A bipartite graph $G = (L \sqcup R, E)$ with $|L| = m$ and $|R| = n$ is specified by right-neighborhoods $I_i \subseteq [n]$ ($i \in [m]$); empty neighborhoods $I_i = \emptyset$ are permitted. For $\mathbf{y} \in \N^m$, let $\Delta_I^0 \coloneqq \conv(\{\mathbf{0}\} \cup \{\mathbf{e}_k : k \in I\}) \subset \R^n$ and $P_G(\mathbf{y}) \coloneqq \sum_{i=1}^m y_i \Delta_{I_i}^0 \subset \R^n$, writing $P_G \coloneqq P_G(\mathbf{1})$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item A sequence $\mathbf{a} = (a_1, \dots, a_m) \in \N^m$ is \emph{$G$-draconian} ($\mathbf{a} \in D(G)$) if $\sum_{i \in S} a_i \le \left|\bigcup_{i \in S} I_i\right|$ for every $S \subseteq [m]$. The Postnikov polynomial is
+  \[
+    \Ehr_G(\mathbf{y}; t) \coloneqq \sum_{\mathbf{a} \in D(G)} \prod_{i=1}^m \binom{y_i t + a_i - 1}{a_i} \in \Q[t],
+  \]
+  where $\binom{y t + a - 1}{a} \coloneqq \frac{1}{a!}\prod_{r=0}^{a-1}(y t + r)$ handles $a = 0$ (value $1$) and $y = 0, a \ge 1$ (value $0$) uniformly.
+  \item A polynomial $p \in \Q[t]$ is an \emph{Ehrhart polynomial} of $P \subset \R^n$ (\id{IsEhrhartPoly}) if for every $t \in \N$, $t \cdot P \cap \Z^n$ is finite and $|t \cdot P \cap \Z^n| = p(t)$.
+  \item For $d \in \N$ and $p(t) = \sum_{k=0}^d p_k t^k \in \Q[t]$ with $\deg p \le d$, the degree-$d$ \emph{magic polynomial} and \emph{$h^*$-polynomial} are
+  \[
+    \Mag_d(p, w) \coloneqq \sum_{k=0}^d p_k w^k (1 - w)^{d - k},
+    \qquad
+    h^*_d(p, t) \coloneqq \sum_{j=0}^d \left(\sum_{i=0}^j (-1)^{j - i} \binom{d + 1}{j - i} p(i)\right) t^j.
+  \]
+  We say $p$ is \emph{magic positive} in degree $d$ if $[w^i]\Mag_d(p, w) \ge 0$ for all $0 \le i \le d$.
+  \item A polynomial $p \in \Q[t]$ is \emph{real-rooted} (\id{IsRealRooted}) if $p \ne 0$ and every complex root $z \in \C$ of $p$ satisfies $\operatorname{Im}(z) = 0$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Edmonds integral polymatroids and rank-$2$ matroids]\label{def:polymatroid}
+An \emph{Edmonds integral polymatroid} on $[n]$~\cite{Edmonds1970,Welsh1976} is a rank function $\rk : 2^{[n]} \to \N$ that is normalized ($\rk(\emptyset) = 0$), monotone ($S \subseteq T \implies \rk(S) \le \rk(T)$), and submodular ($\rk(S \cup T) + \rk(S \cap T) \le \rk(S) + \rk(T)$). Its \emph{polymatroid polytope} is
+\[
+  P_{\rk} \coloneqq \left\{\mathbf{x} \in \R_{\ge 0}^n : \sum_{i \in S} x_i \le \rk(S)\text{ for all } S \subseteq [n]\right\}.
+\]
+Every bipartite graph $G$ with weights $\mathbf{y} \in \N^m$ induces the rank function $f_{G,\mathbf{y}}(S) \coloneqq \sum_{i : I_i \cap S \ne \emptyset} y_i$. Every loopless rank-$2$ matroid $M$ on $[n]$ is specified by a surjective parallel-class assignment $\mathrm{cls} : [n] \to [s]$ ($s \ge 2$) with class sizes $c_\ell \coloneqq |\mathrm{cls}^{-1}(\ell)| \ge 1$, rank function $\rk_M(S) = \min(2, |\mathrm{cls}(S)|)$, full-dimensional $0/1$ \emph{independence polytope} $I(M) \coloneqq P_{\rk_M} \subset \R^n$, and codimension-$1$ \emph{base polytope} $B(M) \coloneqq \{\mathbf{x} \in I(M) : \sum_{i=1}^n x_i = 2\}$. We write $M(a, b)$ and $M(c, a, b)$ for the canonical $2$- and $3$-class rank-$2$ matroids on $a + b$ and $c + a + b$ elements, $M \cup \{e_0\}$ for the free-element extension adding a singleton class, and $M^{+\ell_0}$ for incrementing class $\ell_0$ by one element.
+\end{definition}
+
+\begin{definition}[Concrete graph families and Problem~6.4 polynomials]\label{def:families}
+For $2 \le k < n$, the \emph{$k$-circulant} $C_n^{(k)}$ on $n \times n$ has $I_i = \{r \in \Z_n : (r - i) \bmod n < k\}$. For $n \ge 1$, the \emph{directed-acyclic (upper-triangular) reflexive $3$-band} $\pathgraph_n$ on $n \times n$ has $I_i = \{r \in [n] : i \le r < \min(n, i + 3)\}$. The disjoint union $C_n^{(3)} \sqcup K_{1,1}$ on $(n+1) \times (n+1)$ adjoins an isolated edge $I_{n+1} = \{n+1\}$ with weight vector $\mathbf{y} = (1, \dots, 1, Y)$. The \emph{cube-augmented graph} $G \sqcup I_n$ on $(m+n) \times n$ adjoins singleton neighborhoods $\{1\}, \dots, \{n\}$ with weights $(\mathbf{y}, \mathbf{1})$. Following Thawinrak~\cite[Eqs.~(22), (32), (44), (47)]{Thawinrak2026}, define
+\begin{align*}
+  \varphi_a(w) &\coloneqq \frac{1}{a!}\prod_{r=1}^{a-1}(r w - (r - 1)),
+  & T_k(w) &\coloneqq \sum_{d=1}^k \binom{k - 1}{d - 1} \varphi_{d + 1}(w), \\
+  \psi_b(w; v) &\coloneqq \frac{1}{b!}\prod_{r=0}^{b-1}(v w - r(1 - w)),
+  & S_k(w; v) &\coloneqq \begin{cases} 1 & (k = 0), \\ \sum_{b=1}^k \binom{k - 1}{b - 1} \psi_b(w; v) & (k \ge 1). \end{cases}
+\end{align*}
+For a permutation $\pi \in S_m$, let $\cyc(\pi)$ be its full multiset of cycle lengths (including $1$-cycles), and define the cycle-colored permutation polynomials
+\[
+  \widetilde{T}_k(w) \coloneqq k w \sum_{\pi \in S_{k-1}} \prod_{c \in \cyc(\pi)} \sum_{j=0}^c w^j,
+  \qquad
+  \widetilde{S}_k(w; v) \coloneqq \sum_{\pi \in S_k} \prod_{c \in \cyc(\pi)} v \sum_{j=1}^c w^j.
+\]
+\end{definition}
+
+\begin{remark}[Classical vs.\ new attribution split]\label{rem:attribution}
+Ehrhart~\cite{Ehrhart1962}, Stanley~\cite{Stanley1980}, Postnikov~\cite[Theorem~11.3]{Postnikov2009}, Br\"and\'en~\cite[Theorem~4.2]{Branden2006}, Edmonds~\cite{Edmonds1970}, Welsh~\cite{Welsh1976}, Avila--Ferroni--Morales~\cite{AFM2026}, Houshan Fu~\cite{Fu2026} (base polytopes $B(M(4, 561, 600))$ and $B(M(4, a, a+29))$ via non-effective Bessel asymptotics), and Thawinrak~\cite{Thawinrak2026} (Theorem~1, $T_k/S_k$, and Section~6 open problems) are explicitly separated as prior literature. Postnikov's Theorem~11.3 is reproved here from scratch so that no unproved geometric bridge enters the Lean~4 kernel; all remaining claims in Theorems~\ref{thm:main1}--\ref{thm:main4} are new.
+\end{remark}
+
+% =====================================================================
+\section{Main Theorem 1: Postnikov Bridge and Infinite Disproofs of Conjecture~6.1}\label{sec:main1}
+% =====================================================================
+
+\begin{theorem}[Main Theorem 1; \id{MainTheorem1Spec} / \id{mainTheorem1Spec}]\label{thm:main1}
+The following hold universally:
+\begin{enumerate}[label=\textup{(1\alph*)},leftmargin=*,itemsep=2pt]
+  \item \textbf{Real convex-hull polymatroid equivalence and Postnikov's Theorem~11.3:} For every $m, n \in \N$, bipartite graph $G$ on $m \times n$, and $\mathbf{y} \in \N^m$, $f_{G,\mathbf{y}}$ is a valid Edmonds integral polymatroid, $P_G(\mathbf{y}) = P_{f_{G,\mathbf{y}}}$ as subsets of $\R^n$, $\Ehr_G(\mathbf{y}; t)$ is the exact Ehrhart polynomial of $P_G(\mathbf{y})$, and $\deg \Ehr_G(\mathbf{y}; t) \le n$.
+  \item \textbf{Exact magic inversion and universal boundary laws:} For every $d \in \N$ and $p \in \Q[t]$ with $\deg p \le d$, $p(t) = \sum_{i=0}^d ([w^i]\Mag_d(p, w))\, t^i (1 + t)^{d - i}$. For every $G$ and $\mathbf{y} \in \N^m$,
+  \[
+    c_0(P_G(\mathbf{y})) = 1,
+    \qquad
+    c_1(P_G(\mathbf{y})) = \sum_{i=1}^m y_i H_{|I_i|} - n
+    \qquad \Bigl(H_k \coloneqq \sum_{r=1}^k \frac{1}{r}\Bigr),
+  \]
+  and $c_1(P_G(\mathbf{y})) \ge 0$ whenever $\mathbf{1} \in P_G$ and $y_i \ge 1$ for all $i$. Moreover, whenever $n \ge 2$, $m = n$, $\mathbf{y} = \mathbf{1}$, and $\mathbf{1} \in P_G$,
+  \begin{equation}\label{eq:cnm1-formula}
+    c_n(P_G) = 0,
+    \qquad
+    c_{n-1}(P_G) = (-1)^n \sum_{i=1}^n \sum_{a=2}^{|I_i|} \frac{1}{a(a-1)}
+      \sum_{\substack{S \subseteq [n]\setminus\{i\} \\ a \mathbf{e}_i + \mathbf{1}_S \in D(G)}} (-1)^{|S|}.
+  \end{equation}
+  \item \textbf{Circulant family $C_n^{(k)}$:} For all $2 \le k < n$, $\mathbf{1} \in P_{C_n^{(k)}}$ and
+  \begin{equation}\label{eq:circulant-cnm1}
+    c_{n-1}(P_{C_n^{(k)}}) = 1 + \frac{(-1)^k}{k}\binom{n - 2}{k - 1}.
+  \end{equation}
+  In particular, for every odd $k \ge 3$, $c_{k+1}(P_{C_{k+2}^{(k)}}) = 0$, and $P_{C_n^{(k)}}$ fails magic positivity for every $n \ge k + 3$.
+  \item \textbf{Directed-acyclic reflexive $3$-band $\pathgraph_n$:} For every $n \ge 4$, $\mathbf{1} \in P_{\pathgraph_n}$, every edge satisfies $r \in I_i \implies i \le r$ (upper-triangular), and
+  \begin{equation}\label{eq:path3-cnm1}
+    c_{n-1}(P_{\pathgraph_n}) = -\frac{n - 5}{6}.
+  \end{equation}
+  Hence $P_{\pathgraph_n}$ fails magic positivity for every $n \ge 6$ (while $c_3 = +1/6$ at $n = 4$ and $c_4 = 0$ at $n = 5$).
+  \item \textbf{Non-unit weighted product family:} For all $n \ge 6$ and $Y \ge 2$, $\mathbf{1} \in P_{C_n^{(3)} \sqcup K_{1,1}}$, $\mathbf{y} = (1,\dots,1,Y) \ge \mathbf{1}$, and
+  \[
+    c_n\!\left(P_{C_n^{(3)} \sqcup K_{1,1}}(\mathbf{y})\right) = -(Y - 1)\,\frac{n(n - 5)}{6} < 0,
+  \]
+  so $P_{C_n^{(3)} \sqcup K_{1,1}}(\mathbf{y})$ fails magic positivity in dimension $n + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof idea.} We prove (1a) via Edmonds polymatroid equivalence, weight cloning, and an exponentially weighted spanning-tree bijection using a one-step cycle-swap contradiction; we prove (1b) by tracking degrees of unit-weight rising magic factors; and we evaluate~\eqref{eq:cnm1-formula} explicitly on $C_n^{(k)}$, $\pathgraph_n$, and the Cartesian product $P_{C_n^{(3)}} \times [0, Y]$ for (1c)--(1e).
+
+\medskip\noindent\textbf{Part (1a) (\id{TreeFlow.lean}, \id{Postnikov.lean}).}
+Submodularity of $f_{G,\mathbf{y}}(S) = \sum_{i : I_i \cap S \ne \emptyset} y_i$ follows termwise since $\mathbf{1}_{I_i \cap (S \cup T) \ne \emptyset} + \mathbf{1}_{I_i \cap (S \cap T) \ne \emptyset} \le \mathbf{1}_{I_i \cap S \ne \emptyset} + \mathbf{1}_{I_i \cap T \ne \emptyset}$ for each $i \in [m]$; normalization and monotonicity are immediate.
+Next, $\mathbf{v} \in \Delta_I^0$ iff $v_k \ge 0$ for all $k$, $v_k = 0$ for $k \notin I$, and $\sum_{k \in I} v_k \le 1$ (\id{mem\_coordSimplex\_iff}). Consequently, any $\mathbf{x} = \sum_i y_i \mathbf{v}_i \in P_G(\mathbf{y})$ satisfies $\mathbf{x} \ge \mathbf{0}$ and $\sum_{k \in S} x_k \le \sum_{i : I_i \cap S \ne \emptyset} y_i = f_{G,\mathbf{y}}(S)$, giving $P_G(\mathbf{y}) \subseteq P_{f_{G,\mathbf{y}}}$. For the converse, we prove $P_{f_{G,\mathbf{y}}} \subseteq P_G(\mathbf{y})$ directly over $\R$ by induction on $m$ using exact real submodular coordinate peeling (\id{submodular\_peel\_real}): given any monotone submodular $g : 2^{[n]} \to \R$, a subset $A \subseteq [n]$, and $\mathbf{u} \in \R_{\ge 0}^n$ satisfying $\sum_{k \in S} u_k \le g(S) + B \cdot \mathbf{1}_{A \cap S \ne \emptyset}$ ($B \ge 0$), inducting on $A$ peels each coordinate $j \in A$ by $\delta_j = \max(0, \max_{A \cap S = \{j\}} (\sum_{k \in S} u_k - g(S)))$ to extract $\mathbf{w} \in B \Delta_A^0$ with $\mathbf{0} \le \mathbf{w} \le \mathbf{u}$ and $\sum_{k \in S}(u_k - w_k) \le g(S)$ for all $S$. Applying this step with $A = I_m, B = y_m$ yields $P_G(\mathbf{y}) = P_{f_{G,\mathbf{y}}}$ without rational approximation or limits. In particular, $\mathbf{1} \in P_G \iff \forall S \subseteq [n],\, |S| \le |\{i : I_i \cap S \ne \emptyset\}| \iff G$ admits an $R$-saturating matching via Mathlib4's Hall theorem (\id{Finset.all\_\allowbreak card\_le\_\allowbreak biUnion\_card\_\allowbreak iff\_existsInjective'}, \id{minkowskiPolytopeContainsOne\_\allowbreak iff\_hall}).
+
+To prove Postnikov's Theorem~11.3 for a fixed integer $t \ge 0$, replace each left vertex $i$ by $t y_i$ clones (retaining zero clones when $t y_i = 0$, matching $\binom{0 + a - 1}{a} = \delta_{a,0}$) to obtain a bipartite graph $H$ on $M = \sum_i t y_i$ left vertices and $n$ right vertices. By stars-and-bars, the right-hand side $\Ehr_G(\mathbf{y}; t) = \sum_{\mathbf{a} \in D(G)} \prod_i \binom{t y_i + a_i - 1}{a_i}$ equals the number of $H$-draconian sequences $\mathbf{b} \in \N^M$ (where $\sum_{u \in U} b_u \le |N_H(U)|$ for all $U \subseteq L(H)$), while the left-hand side $|t \cdot P_G(\mathbf{y}) \cap \Z^n|$ equals the number of dual $H$-draconian sequences $\mathbf{x} \in \N^n$ ($\sum_{k \in S} x_k \le |N_H(S)|$ for all $S \subseteq [n]$). Adjoin an auxiliary left root $\ell_\star$ connected to all $R$ and an auxiliary right root $r_\star$ connected to all $L(H)$ and to $\ell_\star$, forming the extended bipartite graph $\widetilde{H}$. Fix a bijection $\mathrm{idx}$ from the edges of $\widetilde{H}$ to $\{0, \dots, E-1\}$ and assign exponentially separated weights $w(e) \coloneqq 3^{\mathrm{idx}(e)}$. Given any $H$-draconian $\mathbf{b}$, define the balanced integer supply/demand vector $b_{\mathrm{int}}$ equal to $b_u$ on $u \in L(H)$, $|R| - \sum_{u \in L(H)} b_u$ on $\ell_\star$, $0$ on $r_\star$, and $-1$ on $k \in R$ (total sum $0$), and form the powers-of-$2$ perturbed vector $\widetilde{b} = b_{\mathrm{int}} + 2^{-(M + 2)} \varepsilon_F$, where $\varepsilon_F$ takes values $+1$ on $\ell_\star$, $+2^{\mathrm{pos}(u) + 1}$ on $u \in L(H)$, $-(2^{M + 1} - 1)$ on $r_\star$, and $0$ on $R$ (total sum $0$ and total positive mass $< 1/2$, forcing every nonempty proper cut-sum to be strictly nonzero: \id{cutFlow\_pertB\_ne\_zero}). Any spanning tree $T$ of $\widetilde{H}$ carries a unique conserved cut-sum flow $f_T(e) \in \Q$ (\id{eq\_cutFlow\_of\_conserve}) and vertex potentials $\pi_T$ such that $w(e) \ne \pi_T(u) + \pi_T(v)$ for every non-tree edge $e = (u, v) \notin T$ (since $3^k$ sums over disjoint sets cannot vanish: \id{pow3\_edge\_ne\_treePot\_sum}). Taking $T$ minimizing $\sum_{e \in T} w(e) f_T(e)$ among spanning trees with positive cut-flows (\id{Finset.exists\_min\_image}) gives a unique $w$-regular tree for each $\mathbf{b}$: if any non-tree edge $e_{\mathrm{in}}$ violated $w$-regularity, routing flow $\theta > 0$ along the unique path in $T$ between its endpoints until the first tree edge drops to $0$ yields a spanning tree $T' = (T \setminus \{e_{\mathrm{out}}\}) \cup \{e_{\mathrm{in}}\}$ with strictly smaller weighted flow, contradicting minimality (\id{existsUnique\_wRegularTree}). Because $w$-regularity is symmetric between left and right sides of $\widetilde{H}$, left-degree and right-degree projections establish a bijection between $H$-draconian and dual $H$-draconian sequences (\id{card\_genDraconian\_eq\_dual}), proving $|t \cdot P_G(\mathbf{y}) \cap \Z^n| = \Ehr_G(\mathbf{y}; t)$. Finally, every $\mathbf{a} \in D(G)$ satisfies $\sum_i a_i \le |R| = n$, so $\deg \Ehr_G(\mathbf{y}; t) \le n$.
+
+\medskip\noindent\textbf{Part (1b) (\id{MagicDisproof.lean}).}
+Exact inversion~\eqref{eq:intro-magic} follows from the binomial identity $t^k = \sum_{i=0}^d \bigl([w^i]\, w^k(1 - w)^{d-k}\bigr)\, t^i (1 + t)^{d-i}$ by linearity in $p$ (\id{magicPoly\_inversion}). Note the multiplicativity $\Mag_{d_1 + d_2}(p q, w) = \Mag_{d_1}(p, w) \Mag_{d_2}(q, w)$ whenever $\deg p \le d_1, \deg q \le d_2$. For each rising binomial factor,
+\[
+  \Mag_a\!\left(\binom{y t + a - 1}{a}, w\right)
+  = \frac{1}{a!}\prod_{r=0}^{a-1}\bigl(r + (y - r) w\bigr)
+  \eqqcolon R_{y, a}(w).
+\]
+Summing over $\mathbf{a} \in D(G)$ gives
+\begin{equation}\label{eq:magic-pg-sum}
+  \Mag_n(P_G(\mathbf{y}), w)
+  = \sum_{\mathbf{a} \in D(G)} (1 - w)^{n - |\mathbf{a}|} \prod_{i=1}^m R_{y_i, a_i}(w),
+\end{equation}
+where $|\mathbf{a}| = \sum_{i=1}^m a_i$. At $w = 0$, $R_{y, a}(0) = \delta_{a, 0}$, leaving only $\mathbf{a} = \mathbf{0}$ and $c_0 = 1$. At $w^1$, $R_{y, 0}(w) = 1$ and $R_{y, a}(w) = \frac{y}{a} w + O(w^2)$ for $a \ge 1$; thus only $\mathbf{a} = \mathbf{0}$ (contributing $-n$) and single-coordinate vectors $\mathbf{a} = a \mathbf{e}_i$ ($1 \le a \le |I_i|$, contributing $y_i / a$) contribute, proving $c_1 = \sum_{i=1}^m y_i H_{|I_i|} - n$. When $\mathbf{1} \in P_G$, an $R$-saturating matching gives at least $n$ left vertices with $|I_i| \ge 1$, hence $H_{|I_i|} \ge 1$ and $y_i \ge 1$ yields $c_1 \ge 0$.
+
+Now assume $n \ge 2$, $m = n$, $\mathbf{y} = \mathbf{1}$, and $\mathbf{1} \in P_G$. Observe that $R_{1, 0}(w) = 1$, $R_{1, 1}(w) = w$, and for $a \ge 2$, the $r = 1$ factor in $\prod_{r=1}^{a-1}(r - (r - 1)w)$ equals $1$, so
+\[
+  R_{1, a}(w) = \frac{w}{a!} \prod_{r=2}^{a-1} \bigl(r - (r - 1)w\bigr)
+  \quad\text{has }\deg R_{1, a} = a - 1 \text{ and leading term } \frac{(-1)^a}{a(a-1)}\, w^{a-1}.
+\]
+In particular, each coordinate with $a_i \ge 2$ lowers the degree of the $\mathbf{a}$-summand in~\eqref{eq:magic-pg-sum} by $1$, giving degree $n - \#\{i : a_i \ge 2\}$.
+Hence only $\mathbf{a} \in \{0, 1\}^n$ can achieve degree $n$. Because $\mathbf{1} \in P_G$ implies every subset indicator $\mathbf{1}_S \in \{0, 1\}^n$ is $G$-draconian (\id{square\_containsOne\_all\_subset\_draconian}), summing over $S \subseteq [n]$ gives
+\[
+  \sum_{S \subseteq [n]} (1 - w)^{n - |S|} w^{|S|} = \bigl((1 - w) + w\bigr)^n = 1.
+\]
+Since $n \ge 2$, this binomial sum contributes $0$ to both $w^n$ and $w^{n-1}$. Therefore $c_n(P_G) = 0$, and the $w^{n-1}$ coefficient comes exclusively from draconian sequences $\mathbf{a}$ with \emph{exactly one} coordinate $a_i \ge 2$ and remaining coordinates in $\{0, 1\}$, i.e., $\mathbf{a} = a \mathbf{e}_i + \mathbf{1}_S$ with $2 \le a \le |I_i|$ and $S \subseteq [n] \setminus \{i\}$. For each such $\mathbf{a}$, multiplying $(-1)^{n - a - |S|} w^{n - a}$ from $(1 - w)^{n - a - |S|} w^{|S|}$ by $\frac{(-1)^a}{a(a-1)} w^{a-1}$ gives $(-1)^n (-1)^{|S|} / (a(a-1))$. Summing over $i, a, S$ yields~\eqref{eq:cnm1-formula} verbatim (\id{magicPoly\_unit\_coeff\_top\_and\_pred}).
+
+\medskip\noindent\textbf{Parts (1c)--(1e) (\id{MagicDisproof.lean}).}
+For $C_n^{(k)}$ ($2 \le k < n$), $i \in I_i$ gives $\mathbf{1} \in P_{C_n^{(k)}}$. By cyclic symmetry all $n$ vertices $i$ contribute identically to~\eqref{eq:cnm1-formula}. Fix $i \in [n]$ and $2 \le a \le k$. By the cyclic interval Cauchy--Davenport bound $|\bigcup_{j \in T} I_j| \ge \min(n, |T| + k - 1)$ (\id{circulantGraph\_biUnion\_card\_ge}), every subset $T \subseteq [n]$ containing $i$ satisfies $\sum_{j \in T} (a\mathbf{e}_i + \mathbf{1}_S)_j = a + |T \cap S| \le \min(n, |T| + k - 1)$ whenever $|S| \le n - a$ (since $a \le k$ and $a + |T \cap S| \le a + |S| \le n$). Conversely, taking $T = \{i\} \cup S$ shows $a + |S| \le n$. Thus $a \mathbf{e}_i + \mathbf{1}_S \in D(C_n^{(k)})$ holds \emph{if and only if} $|S| \le n - a$ (\id{circulantGraph\_draconian\_iff}). By the standard alternating binomial partial-sum identity $\sum_{s=0}^{r} (-1)^s \binom{m+1}{s} = (-1)^r \binom{m}{r}$, the inner sum evaluates to
+\[
+  \sum_{\substack{S \subseteq [n]\setminus\{i\} \\ |S| \le n - a}} (-1)^{|S|}
+  = \sum_{s=0}^{n - a} (-1)^s \binom{n - 1}{s}
+  = (-1)^{n - a} \binom{n - 2}{n - a}
+  = (-1)^{n - a} \binom{n - 2}{a - 2}.
+\]
+Substituting into~\eqref{eq:cnm1-formula} and multiplying by $n \cdot (-1)^n$ gives
+\[
+  c_{n-1}(P_{C_n^{(k)}}) = n \sum_{a=2}^k \frac{(-1)^a}{a(a - 1)} \binom{n - 2}{a - 2}
+  = 1 + \frac{(-1)^k}{k}\binom{n - 2}{k - 1},
+\]
+where the closed form follows by induction on $k \ge 2$ using the absorption identity $k \binom{n-2}{k} = (n - 1 - k) \binom{n-2}{k-1}$ (\id{circulantGraph\_cNm1\_sum\_identity}). Setting $k \ge 3$ odd yields $c_{k+1}(P_{C_{k+2}^{(k)}}) = 1 - \frac{1}{k}\binom{k}{k-1} = 0$, and for $n \ge k + 3$, $\binom{n-2}{k-1} \ge \binom{k+1}{k-1} = \frac{(k+1)k}{2} > k$, so $c_{n-1} < 0$.
+
+For $\pathgraph_n$ ($n \ge 4$), $i \in I_i$ gives $\mathbf{1} \in P_{\pathgraph_n}$ and $r \in I_i \implies i \le r$ holds by definition. Crucially, right vertex $0$ belongs to $I_0$ and to no other neighborhood $I_j$ ($j \ne 0$). Therefore, for \emph{every} $i \ne 0$ and every $a \ge 2$, toggling $0$ in $S$ ($S \mapsto S \triangle \{0\}$) is a fixed-point-free sign-reversing involution on the draconian subsets $S \subseteq [n] \setminus \{i\}$ (removing $0$ preserves draconianity monotonically, while inserting $0$ adds $1$ to $\sum_{j \in U}$ and simultaneously adds the unique new right element $0$ to $\bigcup_{j \in U} I_j$ whenever $0 \in U$), so every $i \ne 0$ summand in~\eqref{eq:cnm1-formula} vanishes identically (\id{acyclicBand3Graph\_\allowbreak nonzero\_sum\_zero}). Only $i = 0$ (where $|I_0| = 3$ and $a \in \{2, 3\}$) survives, and $a \mathbf{e}_0 + \mathbf{1}_S \in D(\pathgraph_n)$ holds iff $|S| \le n - a$, evaluating directly to
+\[
+  c_{n-1}(P_{\pathgraph_n}) = (-1)^n \!\left(\frac{(-1)^{n-2}}{2}\binom{n-2}{0} + \frac{(-1)^{n-3}}{6}\binom{n-2}{1}\right) = \frac{1}{2} - \frac{n - 2}{6} = -\frac{n - 5}{6}
+\]
+for all $n \ge 4$ (\id{acyclicBand3Graph\_cNm1}). For $n \ge 6$, $-\frac{n-5}{6} < 0$ refutes magic positivity.
+
+Finally, for $G' = C_n^{(3)} \sqcup K_{1,1}$ and $\mathbf{y} = (1, \dots, 1, Y)$, the disjoint union factorizes $\Ehr_{G'}(\mathbf{y}; t) = \Ehr_{C_n^{(3)}}(\mathbf{1}; t) \cdot (Y t + 1)$. By multiplicativity of $\Mag$ and $\Mag_1(Y t + 1, w) = 1 + (Y - 1) w$,
+\[
+  \Mag_{n+1}(P_{G'}(\mathbf{y}), w) = \Mag_n(P_{C_n^{(3)}}, w) \cdot \bigl(1 + (Y - 1) w\bigr).
+\]
+Extracting $[w^n]$ and using $c_n(P_{C_n^{(3)}}) = 0$ and $c_{n-1}(P_{C_n^{(3)}}) = 1 - \frac{1}{3}\binom{n-2}{2} = -\frac{n(n-5)}{6}$ gives $c_n(P_{G'}(\mathbf{y})) = (Y - 1)\, c_{n-1}(P_{C_n^{(3)}}) = -(Y - 1)\frac{n(n-5)}{6} < 0$ for all $n \ge 6, Y \ge 2$.
+\end{proof}
+
+% =====================================================================
+\section{Main Theorem 2: Sharp Dimensional Threshold for Conjecture~6.1}\label{sec:main2}
+% =====================================================================
+
+\begin{theorem}[Main Theorem 2; \id{MainTheorem2Spec} / \id{mainTheorem2Spec}]\label{thm:main2}
+Conjecture~6.1 obeys the following sharp dimensional threshold:
+\begin{enumerate}[label=\textup{(2\alph*)},leftmargin=*,itemsep=2pt]
+  \item \textbf{Unconditional positivity for $n \in \{1, 2, 3\}$:} For every $m \ge 1$, every $n \in \{1, 2, 3\}$, every bipartite graph $G$ on $m \times n$ with $\mathbf{1} \in P_G$, and every weight vector $\mathbf{y} \in \Z_{\ge 1}^m$, the polytope $P_G(\mathbf{y})$ is magic positive.
+  \item \textbf{Universal $c_{n-1} \ge 0$ for $n \in \{2, 3, 4, 5\}$:} For every $n \in \{2, 3, 4, 5\}$ and every bipartite graph $G$ on $n \times n$ with $\mathbf{1} \in P_G$, we have $c_{n-1}(P_G) \ge 0$.
+  \item \textbf{Sharp $6$-dimensional counterexample:} $\mathbf{1} \in P_{C_6^{(3)}}$ and $c_5(P_{C_6^{(3)}}) = -1 < 0$. Hence $n = 6$ is the exact minimal dimension (for $m = n, \mathbf{y} = \mathbf{1}$) where $c_{n-1}(P_G) < 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof idea.} For $n \le 3$, any two left vertices with the same nonempty neighborhood $I \subseteq [n]$ merge additively into a single weight $w_I = \sum_{I_i = I} y_i$ without changing $f_{G,\mathbf{y}}$, reducing arbitrary $(m, G, \mathbf{y})$ to a fixed $7$-parameter canonical graph on the $7$ nonempty subsets of $[3]$, whose minimal Hall bases collapse under $S_3$-symmetry to $15$ orbits. For $n \in \{4, 5\}$, each vertex's contribution to~\eqref{eq:cnm1-formula} depends only on the sorted multiset of $(n-1)$ shadow masks $I_j \setminus I_i$, reducing the proof to a finite kernel check over $396$ tuples.
+
+\medskip\noindent\textbf{Part (2a) (\id{MagicSharp.lean}).}
+Because $P_G(\mathbf{y}) = P_{f_{G,\mathbf{y}}}$ (Theorem~\ref{thm:main1}(1a)), $\Ehr_G(\mathbf{y}; t)$ depends on $(G, \mathbf{y})$ solely through the rank function $f_{G,\mathbf{y}}(S) = \sum_{I_i \cap S \ne \emptyset} y_i$ (\id{pgEhrhartPoly\_\allowbreak eq\_of\_\allowbreak pgRankFn\_eq}). Empty neighborhoods $I_i = \emptyset$ contribute $0$ to $f_{G,\mathbf{y}}$ and are dropped; merging identical nonempty neighborhoods $I \subseteq [n]$ into total weight $w_I = \sum_{I_i = I} y_i \in \N$ preserves $f_{G,\mathbf{y}}$ identically.
+For $n = 1$, the single nonempty subset $\{1\}$ has weight $w_{\{1\}} \ge 1$, giving $\Ehr = w_{\{1\}} t + 1$ and $\Mag_1 = 1 + (w_{\{1\}} - 1)w$, which is magic positive.
+For $n = 2$, the three nonempty subsets $\{1\}, \{2\}, \{1, 2\}$ carry integer weights $(w_0, w_1, w_2) \in \N^3$ satisfying Hall's condition $w_0 + w_2 \ge 1$ and $w_1 + w_2 \ge 1$ (since $\mathbf{1} \in P_G$ and $y_i \ge 1$). Direct expansion over the $8$ draconian sequences of the canonical $3 \times 2$ graph yields (\id{canonG2\_coeff\_two})
+\[
+  2\, c_2 = 2 w_0 w_1 + 2 w_0 w_2 - 2 w_0 + 2 w_1 w_2 - 2 w_1 + w_2^2 - 3 w_2 + 2.
+\]
+When $w_2 = 0$, $w_0, w_1 \ge 1$ gives $2 c_2 = 2(w_0 - 1)(w_1 - 1) \ge 0$; when $w_2 \ge 1$, rewriting $2 c_2 = 2 w_0 w_1 + 2(w_0 + w_1)(w_2 - 1) + (w_2 - 1)(w_2 - 2) \ge 0$ (as $w_2 \in \N$ implies $(w_2 - 1)(w_2 - 2) \ge 0$) establishes $c_2 \ge 0$ directly (\id{magicPositive\_n2}).
+For $n = 3$, the $7$ nonempty subsets of $\{1, 2, 3\}$ carry nonnegative integer weights $\mathbf{w} = (a_1, a_2, a_3, b_{12}, b_{13}, b_{23}, d)$ satisfying the $6$ Hall inequalities for $\mathbf{1} \in P_G$:
+\[
+  a_i + \sum_{j \ne i} b_{ij} + d \ge 1 \quad (i \in [3]),
+  \qquad
+  a_i + a_j + b_{12} + b_{13} + b_{23} + d \ge 2 \quad (1 \le i < j \le 3),
+\]
+together with $a_1 + a_2 + a_3 + b_{12} + b_{13} + b_{23} + d \ge 3$. Any such $\mathbf{w} \in \N^7$ dominates a minimal vector $\mathbf{v} \in \N^7$ with $\sum_r v_r = 3$ satisfying the same Hall inequalities. Exhausting all $\binom{7+3-1}{3} = 84$ degree-$3$ vectors yields exactly $51$ minimal Hall bases, which partition under the $S_3$ coordinate-permutation invariance of $\Ehr$ (\id{pgEhrhartPoly\_perm\_right}) into exactly $15$ orbits. For each of the $15$ orbit representatives $\mathbf{v}$, expanding the exact integer degree-$3$ polynomials $6\, c_2(\mathbf{v} + \mathbf{e})$ and $6\, c_3(\mathbf{v} + \mathbf{e})$ in $\mathbf{e} \in \N^7$ produces exclusively nonnegative coefficients (verified in Lean~4 by \id{orbitReps3\_nonneg} via \id{Deg3Poly7.eval\_shift}), while $c_0 = 1$ and $c_1 \ge 0$ by Theorem~\ref{thm:main1}(1b). Thus $P_G(\mathbf{y})$ is magic positive for all $n \in \{1, 2, 3\}$.
+
+\medskip\noindent\textbf{Parts (2b)--(2c) (\id{MagicShadows.lean}, \id{MagicSharp.lean}).}
+For $n \in \{2, 3\}$, part (2a) gives $c_{n-1}(P_G) \ge 0$ directly. For $n \in \{4, 5\}$, $m = n$, $\mathbf{y} = \mathbf{1}$, and $\mathbf{1} \in P_G$, Theorem~\ref{thm:main1}(1b) expresses $c_{n-1}(P_G) = \sum_{i : |I_i| \ge 2} \Phi_n(i)$, where the vertex-$i$ contribution $\Phi_n(i)$ depends solely on $k = |I_i| \in \{2, \dots, n\}$ and the multiset of $(n - 1)$ \emph{shadows} $J_j \coloneqq I_j \setminus I_i \subseteq [n] \setminus I_i$ ($j \ne i$) inside the residual universe of size $r = n - k$. Indeed, for any $2 \le a \le k$ and $S \subseteq [n] \setminus \{i\}$, $a \mathbf{e}_i + \mathbf{1}_S \in D(G)$ holds iff every nonempty $T \subseteq S$ satisfies $|T| - \left|\bigcup_{j \in T} J_j\right| \le k - a$ (\id{vertex\_contrib\_eq\_shadowContribInt}). Moreover, $\mathbf{1} \in P_G$ forces the shadow multiset $\{J_j : j \ne i\}$ to satisfy Hall's condition on the $r$-element complement $[n] \setminus I_i$: $|\{j \ne i : J_j \cap U \ne \emptyset\}| \ge |U|$ for every $U \subseteq [n] \setminus I_i$. Sorting the $(n - 1)$ shadow bitmasks in nondecreasing order yields $\sum_{k=2}^n \binom{2^{n-k} + n - 2}{n - 1}$ canonical tuples: $1 + 4 + 20 = 25$ tuples for $n = 4$ ($16$ Hall-valid) and $1 + 5 + 35 + 330 = 371$ tuples for $n = 5$ ($243$ Hall-valid), for $396$ total ($259$ Hall-valid). Clearing denominators by $k!$ (where $k = |I_i|$) reduces $\Phi_n(i) \ge 0$ to an integer inequality verified exhaustively across all $396$ tuples by kernel \id{decide} (\id{cNm1\_nonneg\_n4}, \id{cNm1\_nonneg\_n5}), attaining exact minimum $0$. Finally, part (2c) follows from~\eqref{eq:circulant-cnm1} at $n = 6, k = 3$: $c_5(P_{C_6^{(3)}}) = 1 - \frac{1}{3}\binom{4}{2} = -1$.
+\end{proof}
+
+% =====================================================================
+\section{Main Theorem 3: Rank-2 Bridges and Disproofs of Conjecture~6.3}\label{sec:main3}
+% =====================================================================
+
+\begin{theorem}[Main Theorem 3; \id{MainTheorem3Spec} / \id{mainTheorem3Spec}]\label{thm:main3}
+The following hold for loopless rank-$2$ matroids and Edmonds integral polymatroids:
+\begin{enumerate}[label=\textup{(3\alph*)},leftmargin=*,itemsep=2pt]
+  \item \textbf{Exact $h^*$ binomial basis:} For every $d \in \N$, every $p \in \Q[t]$ with $\deg p \le d$, and every $t \in \N$, $p(t) = \sum_{j=0}^d ([t^j] h^*_d(p, t)) \binom{t + d - j}{d}$.
+  \item \textbf{Closed-form $h^*(I(M))$ with exact degree $n$:} For every $n \in \N$, $s \ge 2$, and surjective $\mathrm{cls} : [n] \to [s]$ with class sizes $c_\ell = |\mathrm{cls}^{-1}(\ell)|$, $\rk_M$ is a valid Edmonds integral polymatroid, and $I(M) = P_{\rk_M} \subset \R^n$ has an exact Ehrhart polynomial $\Ehr_I$ of exact degree $\deg \Ehr_I = n$ whose $h^*$-polynomial equals
+  \begin{equation}\label{eq:rank2-indep-hstar}
+    h^*(I(M), t) = \sum_{r=0}^n \left(\binom{n + 1}{2r} - \sum_{\ell=1}^s \sum_{i=0}^{r-1} \binom{c_\ell + 1}{2r - i}\binom{n - c_\ell}{i}\right) t^r.
+  \end{equation}
+  \item \textbf{Universal free-element bridge ($s \ge 2$, exact degree $n$):} Under the hypotheses of \textup{(3b)}, $I(M)$ and $B(M \cup \{e_0\})$ have exact Ehrhart polynomials $\Ehr_I, \Ehr_B$ of exact degree $n$ satisfying
+  \[
+    h^*(I(M), t) = h^*(B(M \cup \{e_0\}), t) + t.
+  \]
+  \item \textbf{Universal connected parallel-class increment bridge ($s \ge 3$, exact degree $n$):} Whenever $s \ge 3$, $\mathrm{cls} : [n] \to [s]$ is surjective, and $\ell_0 \in [s]$, $I(M)$ and $B(M^{+\ell_0})$ have exact Ehrhart polynomials $\Ehr_I, \Ehr_B$ of exact degree $n$ satisfying
+  \begin{equation}\label{eq:incr-bridge}
+    h^*(I(M), t) = h^*(B(M^{+\ell_0}), t) + \sum_{j=0}^{c_{\ell_0}} \binom{c_{\ell_0} + 1}{j + 1}\binom{n - c_{\ell_0} - 1}{j} t^{j + 1}.
+  \end{equation}
+  \item \textbf{Concrete $0/1$ disproof of Conjecture~6.3:} The rank-$2$ matroid independence polytope $I(M(3, 561, 600)) \subset \R^{1164}$ is a valid Edmonds integral polymatroid with $\deg \Ehr = 1164$ whose $h^*$-polynomial is \emph{not} real-rooted.
+  \item \textbf{Unconditional effective infinite disproof of Conjecture~6.3:} For every integer $a \ge 10^{15}$, the $0/1$ integral polymatroid $I(M(3, a, a + 29)) \subset \R^{2a + 32}$ is valid, has $\deg \Ehr = 2a + 32$, and has a \emph{non-real-rooted} $h^*$-polynomial.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Sharpness of connectedness $s \ge 3$ in (3d)]\label{rem:s3-sharp}
+The connectedness hypothesis $s \ge 3$ in~\eqref{eq:incr-bridge} cannot be weakened to $s \ge 2$: for $M(2, 2)$ ($s = 2, n = 4$), incrementing class~$0$ yields the disconnected matroid $M(3, 2) = U_{1,3} \oplus U_{1,2}$, whose base polytope $B(M(3, 2)) = \Delta_2 \times \Delta_1$ has dimension $3 < 4 = n$ ($\Ehr(B(M(3,2)), t) = \binom{t+2}{2}\binom{t+1}{1}$ of degree $3$, so $\sum_r [t^r]h^*_4 = 0$).
+\end{remark}
+
+\begin{proof}
+\emph{Proof idea.} Disjoint-complement lattice counting on $t \cdot I(M)$ and $t \cdot B(M)$ yields exact Ehrhart formulas whose binomial-basis expansions give~\eqref{eq:rank2-indep-hstar} and both bridges; exact degree $n$ follows from strict superadditivity of binomial tail sums. For (3e)--(3f), we apply the Laguerre inequality to the scaled reciprocal polynomial $Q(z) = h^*(-d^2/z)$ with an unsigned triangle-inequality tail bound avoiding any unproved positivity of $c_k$, and certify the finite inequalities via scaled integer arithmetic.
+
+\medskip\noindent\textbf{Parts (3a)--(3d) (\id{Rank2Bridge.lean}).}
+Part (3a) is the standard finite-difference / Chu--Vandermonde inversion of $h^*_d(p, t)$ on the basis $\binom{t + d - j}{d}$ (\id{hStarPoly\_binomial\_basis}). For a loopless rank-$2$ matroid $M$ with surjective $\mathrm{cls} : [n] \to [s]$ ($s \ge 2$), submodularity of $\rk_M(S) = \min(2, |\mathrm{cls}(S)|)$ follows immediately from submodularity of $|\mathrm{cls}(S)|$ and concavity of $u \mapsto \min(2, u)$ (\id{rank2Polymatroid\_valid}).
+An integer vector $\mathbf{x} \in \N^n$ lies in $t \cdot I(M)$ iff $\sum_{i=1}^n x_i \le 2t$ and for every class $\ell \in [s]$, $\sum_{i \in C_\ell} x_i \le t$. Because $\sum_{i=1}^n x_i \le 2t$ permits \emph{at most one} parallel class $C_\ell$ to satisfy $\sum_{i \in C_\ell} x_i \ge t + 1$, the bad subsets $\{\mathbf{x} \in \N^n : \sum x_i \le 2t,\, \sum_{i \in C_\ell} x_i \ge t + 1\}$ are \emph{pairwise disjoint} across $\ell \in [s]$. Subtracting their exact stars-and-bars cardinalities gives
+\begin{equation}\label{eq:rank2-ehr-I}
+  |t \cdot I(M) \cap \Z^n| = \binom{2t + n}{n} - \sum_{\ell=1}^s F(n, c_\ell, t),
+  \qquad
+  F(n, c, t) \coloneqq \sum_{u = t + 1}^{2t} \binom{u + c - 1}{c - 1}\binom{2t - u + n - c}{n - c}.
+\end{equation}
+Crucially, for any loopless rank-$2$ matroid $M'$ on $n + 1$ elements with parallel class sizes $c'_\ell$, the hyperplane constraint $\sum_{i=1}^{n+1} x_i = 2t$ replaces $n - c'_\ell$ coordinates summing to $\le 2t - u$ with $n + 1 - c'_\ell$ coordinates summing to \emph{exactly} $2t - u$, which has the \emph{identical} stars-and-bars cardinality $\binom{2t - u + (n + 1 - c'_\ell) - 1}{(n + 1 - c'_\ell) - 1} = \binom{2t - u + n - c'_\ell}{n - c'_\ell}$, while the total count is $\binom{2t + (n + 1) - 1}{(n + 1) - 1} = \binom{2t + n}{n}$ (\id{rank2IndepPolytope\_latticePointCount}, \id{rank2BasePolytope\_latticePointCount}). Thus $|t \cdot B(M') \cap \Z^{n+1}| = \binom{2t + n}{n} - \sum_{\ell} F(n, c'_\ell, t)$ shares the exact same per-class subtraction function $F(n, c, t)$ as $I(M)$!
+Expanding $\binom{2t + n}{n} = \sum_{r=0}^n \binom{n+1}{2r}\binom{t + n - r}{n}$ and proving by induction on $c \ge 1$ via Chu--Vandermonde that
+\[
+  F(n, c, t) = \sum_{r=0}^n \mathrm{Bad}(n, c, r)\binom{t + n - r}{n},
+  \qquad
+  \mathrm{Bad}(n, c, r) \coloneqq \sum_{i=0}^{r-1} \binom{c + 1}{2r - i}\binom{n - c}{i}
+\]
+(\id{rank2BadSum\_eq\_hStar\_sum}) yields~\eqref{eq:rank2-indep-hstar} for $I(M)$ and $[t^r]h^*_n(B(M'), t) = \binom{n+1}{2r} - \sum_\ell \mathrm{Bad}(n, c'_\ell, r)$ for $B(M')$.
+Since $\mathrm{Bad}(n, 1, r) = \delta_{r, 1}$ (\id{rank2BadCoeff\_one}) and Pascal's identity gives the single-class increment difference
+\[
+  \mathrm{Bad}(n, c + 1, r) - \mathrm{Bad}(n, c, r)
+  = \begin{cases} \binom{c + 1}{r}\binom{n - c - 1}{r - 1} & (1 \le r \le c + 1), \\ 0 & \text{otherwise} \end{cases}
+\]
+(\id{rank2BadCoeff\_succ}), both bridges follow immediately once exact degree $n$ is established:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item For $M \cup \{e_0\}$ ($s + 1$ classes: the classes of $M$ plus one singleton class of size $1$), subtracting the extra $\mathrm{Bad}(n, 1, r) = \delta_{r, 1}$ yields $h^*_n(I(M), t) = h^*_n(B(M \cup \{e_0\}), t) + t$ (\id{rank2AddFree\_bridge}).
+  \item For $M^{+\ell_0}$ (incrementing $c_{\ell_0} \mapsto c_{\ell_0} + 1$ while keeping all other classes fixed), subtracting the single-class Pascal increment $\mathrm{Bad}(n, c_{\ell_0} + 1, r) - \mathrm{Bad}(n, c_{\ell_0}, r)$ yields~\eqref{eq:incr-bridge} (\id{rank2IncrClass\_bridge}).
+\end{itemize}
+To confirm \emph{exact} degree $\deg \Ehr = n$ (equivalently $\sum_{r=0}^n [t^r] h^*_n > 0$), notice that $\sum_{r=0}^n \binom{n+1}{2r} = 2^n$ (\id{sum\_choose\_even\_eq\_two\_pow}) while summing $\mathrm{Bad}(n, c, r)$ over $r$ gives the binomial tail $\sum_{k < c} \binom{n}{k}$ (\id{sum\_rank2BadCoeff\_eq}). Since $s \ge 2$ and $\sum_{\ell=1}^s c_\ell = n$ with every $c_\ell \ge 1$, strict superadditivity of binomial tail sums ($\sum_{k < A} \binom{n}{k} + \sum_{k < B} \binom{n}{k} < \sum_{k < A+B} \binom{n}{k}$ for $A, B \ge 1, A + B \le n$) plus $\sum_{k < n} \binom{n}{k} = 2^n - 1 < 2^n$ proves $\sum_r [t^r] h^*(I(M)) > 0$, hence $\deg \Ehr_I = n$. For $B(M^{+\ell_0})$ on $n + 1$ elements, the corresponding volume is $2^n - \sum_{\ell} \sum_{k < c'_\ell} \binom{n}{k}$: when $s \ge 3$, every $c'_\ell \le n - 1$ and strict superadditivity across the $\ge 3$ positive parts gives $\sum_\ell \sum_{k < c'_\ell} \binom{n}{k} < 2^n$, proving $\deg \Ehr_B = n$ (\id{rank2Base\_ehrhart\_and\_hStar}).
+
+\medskip\noindent\textbf{Parts (3e)--(3f) (\id{LaguerreDisproof.lean}, \id{InfiniteFamily.lean}).}
+First, by the fundamental theorem of algebra (\id{Complex.isAlgClosed}), a nonzero $p \in \Q[t]$ satisfies \id{IsRealRooted} iff $p$ splits over $\R$. Every polynomial splitting over $\R$ satisfies the Laguerre inequality $(p'(x))^2 - p(x)p''(x) \ge 0$ for all $x \in \R$ (by induction on linear factors via the product identity $\mathcal{L}(f g) = f^2 \mathcal{L}(g) + g^2 \mathcal{L}(f)$, \id{isRealRooted\_laguerre\_rat}).
+Fix $M(3, a, b)$ with $b = a + \delta$, $\delta \ge 3$, $d \coloneqq a + 3$, and $M_0 \coloneqq \delta - 2$. From~\eqref{eq:rank2-indep-hstar} (or equivalently~\eqref{eq:incr-bridge} applied to $B(M(4, a, b))$), $\deg h^*(I(M(3, a, b)), t) = d = a + 3$ with leading coefficient $h^*_d = \binom{b + 1}{M_0}$, and for every $0 \le k \le d$, setting $r = d - k$ gives (\id{rank2IndepHStarCoeff\_threeClass3})
+\[
+  h^*_{d - k} = S_1(k) - S_2(k) - C_k,
+\]
+where
+\begin{align*}
+  S_1(k) &\coloneqq \sum_{s=0}^k \binom{a + 3}{s}\binom{b + 1}{M_0 + 2k - s},
+  & S_2(k) &\coloneqq \sum_{u=0}^{k - 3} \binom{a + 1}{u}\binom{b + 3}{M_0 + 2k - u} \quad (k \ge 3),
+\end{align*}
+and $C_k \coloneqq \mathrm{Bad}(2a + \delta + 3, 3, d - k)$ (\id{cLowTerm}) is the subtracted class-$0$ (size-$3$ parallel-class) term, which is nonzero only at the three bottom indices $k \in \{a, a+1, a+2\}$ (corresponding to $r = d - k \in \{1, 2, 3\}$ with $C_{a+2} = 6$, $C_{a+1} = 1 + 4(2a + \delta)$, $C_a = \binom{2a + \delta}{2}$, and $C_k = 0$ for all $r \ge 4$ since $\binom{4}{2r - i} = 0$ for $0 \le i < r$). Define the scaled reciprocal polynomial
+\[
+  Q(z) \coloneqq \sum_{k=0}^d (-1)^k c_k z^k,
+  \qquad
+  c_k \coloneqq \frac{h^*_{d - k}}{\binom{b + 1}{M_0}\, d^{2k}}.
+\]
+If $h^*$ were real-rooted, then $Q(z)$ would also be real-rooted (\id{isRealRooted\_recScaledPoly}) and satisfy $(Q'(z))^2 \ge Q(z) Q''(z)$ at every $z \in \Q$. Crucially, rather than assuming any unproved sign $c_k \ge 0$, we establish the completely unconditional \emph{unsigned triangle bound}
+\[
+  |c_k| \le \frac{S_1(k) + S_2(k) + C_k}{\binom{b + 1}{M_0}\, d^{2k}} \le 3 U_k + \frac{C_k}{\binom{b + 1}{M_0}\, d^{2k}},
+  \qquad
+  U_k \coloneqq \frac{(k + 1)\, M_0!}{k!\,(M_0 + k)!},
+\]
+valid whenever $(b + 3)(b + 2) \le 2 d^2$ (since each term in $S_1(k)$ is bounded by $U_k / (k + 1)$ and each term in $S_2(k)$ is bounded by $2 U_k / (k + 1)$ via falling-factorial ratios, \id{abs\_recCoeff\_le}). Truncating $Q, Q', Q''$ at $k \le K$, the tail $\sum_{k > K} |(-1)^k (k)_j c_k| z^{k - j}$ ($j \in \{0, 1, 2\}$) is bounded by $3$ times a geometric series dominated by its first term at $k = K + 1$, plus the explicit three-term low-degree contribution $\le 27 d^4 z^{a + 2 - j} / d^{2a}$ (since $\binom{b+1}{M_0} \ge 1$ and $C_k \le 9 d^2$).
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Concrete disproof (3e):} At $(a, \delta, M_0, z, K) = (561, 39, 37, 481, 46)$, we have $d = 564$, $b = 600$, $(603)(602) = 363{,}006 \le 2 \cdot 564^2 = 636{,}192$, and $n = 3 + 561 + 600 = 1164$. Evaluating the partial sums $A_0, A_1, A_2$ and certified error bounds $E_0, E_1, E_2$ at fixed-point integer scale $10^{20}$ via \id{concPassLoop} certifies $A_0 - E_0 > 0$, $A_2 - E_2 > 0$, and $(|A_1| + E_1)^2 < (A_0 - E_0)(A_2 - E_2)$ inside the Lean~4 kernel (\id{conc\_int\_cert\_pass}, \id{concrete\_disproof\_3e}), proving $Q'(481)^2 < Q(481) Q''(481)$ and hence $\neg \id{IsRealRooted}(h^*(I(M(3, 561, 600))))$.
+  \item \textbf{Effective infinite family (3f):} Fix $(\delta, M_0, z, K) = (29, 27, 290, 38)$ and let $a \ge 10^{15}$ be arbitrary ($d = a + 3$, $b = a + 29$). As $a \to \infty$, each $c_k(a)$ converges explicitly to the Bessel-type limit coefficient
+  \[
+    L_k \coloneqq \frac{M_0!\,\bigl(3k^2 + (3\delta - 2)k + \delta(\delta - 1)\bigr)}{k!\,(k + \delta)!},
+  \]
+  and Bernoulli's inequality $\prod_{r=1}^m (1 - \alpha_r) \ge 1 - \sum_{r=1}^m \alpha_r$ on the falling-factorial ratios yields an explicit uniform $O(1/a)$ bound $|c_k(a) - L_k| \le \mathcal{E}_k / a$ for every $0 \le k \le 38$ and all $a \ge 10^{15}$ (\id{abs\_recCoeff\_sub\_limitCoeff29\_le}), while the low-degree $C_k$ tail is bounded uniformly by $10^{-30}$ since $27 \cdot 290^6 \cdot 10^{30} < (10^{15} + 3)^8$. Evaluating the limiting partial sums and uniform error budgets at integer scale $10^{18}$ certifies $Q'(290)^2 < Q(290) Q''(290)$ simultaneously for \emph{all} $a \ge 10^{15}$ (\id{inf\_int\_cert\_pass}, \id{infinite\_disproof\_3f}).
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:main3}.
+\end{proof}
+
+% =====================================================================
+\section{Main Theorem 4: Small-Class Formulas, 6D Separation, Problem~6.4, and Non-Vacuity}\label{sec:main4}
+% =====================================================================
+
+\begin{theorem}[Main Theorem 4; \id{MainTheorem4Spec} / \id{mainTheorem4Spec}]\label{thm:main4}
+The following hold:
+\begin{enumerate}[label=\textup{(4\alph*)},leftmargin=*,itemsep=2pt]
+  \item \textbf{Exact $c \in \{0, 1, 2\}$ rank-$2$ independence formulas:} For all integers $1 \le a \le b$, with $J_{a,b}(t) \coloneqq \sum_{j=0}^a \binom{a}{j}\binom{b}{j} t^j$,
+  \begin{align*}
+    h^*(I(M(a, b)), t) &= J_{a, b}(t), \\
+    h^*(I(M(1, a, b)), t) &= J_{a + 1, b + 1}(t) - t, \\
+    h^*(I(M(2, a, b)), t) &= J_{a + 2, b + 2}(t) - t\, J_{a + 1, b + 1}(t) - 3t - (a + b) t^2.
+  \end{align*}
+  \item \textbf{Unconditional $c = 0$ real-rootedness:} For all $1 \le a \le b$, $J_{a, b}(t)$ is real-rooted.
+  \item \textbf{$6$-dimensional magic-vs-real-rooted separation:} The circulant polytope $P_{C_6^{(3)}}$ satisfies $\mathbf{1} \in P_{C_6^{(3)}}$ and fails magic positivity ($c_5 = -1$), yet $h^*(P_{C_6^{(3)}}, t)$ is real-rooted.
+  \item \textbf{Problem~6.4 cycle-colored permutations and cube augmentation:} For all $k \ge 1$ and $v \in \N$,
+  \begin{equation}\label{eq:prob64-TS}
+    (k + 1)!\, T_k(w) = \widetilde{T}_k(w),
+    \qquad
+    k!\, S_k(w; v) = \widetilde{S}_k(w; v).
+  \end{equation}
+  Moreover, for every bipartite graph $G$ on $m \times n$ and every weight vector $\mathbf{y} \in \N^m$,
+  \begin{align}
+    P_{G \sqcup I_n}(\mathbf{y}, \mathbf{1}) &= P_G(\mathbf{y}) + [0, 1]^n \qquad (\text{as subsets of } \R^n), \label{eq:cube-geom}\\
+    \Mag_n\!\bigl(P_G(\mathbf{y}) + [0, 1]^n, w\bigr) &= \sum_{\mathbf{k} \in D(G)} \prod_{i=1}^m S_{k_i}(w; y_i), \label{eq:cube-mag}\\
+    n!\, \Mag_n\!\bigl(P_G(\mathbf{y}) + [0, 1]^n, w\bigr) &= \sum_{\mathbf{k} \in D(G)} \frac{n!}{\prod_{i=1}^m k_i!} \prod_{i=1}^m \widetilde{S}_{k_i}(w; y_i), \label{eq:cube-int}
+  \end{align}
+  and hence $P_G(\mathbf{y}) + [0, 1]^n$ is unconditionally magic positive.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof idea.} Parts (4a)--(4c) combine Pascal/Chu--Vandermonde telescoping, Rodrigues' formula with iterated Rolle's theorem and M\"obius pullback, and five rational IVT sign changes on $h^*(P_{C_6^{(3)}}, t)$. Part (4d) proves a universal permutation cycle-sum recurrence matching $S_k$ and $T_k$, together with a Positive Draconian Cube-Augmentation Law proved via Boolean M\"obius inversion.
+
+\medskip\noindent\textbf{Parts (4a)--(4c) (\id{Boundaries.lean}).}
+For $M(a, b)$ ($n = a + b$), substituting $c_1 = a, c_2 = b$ into~\eqref{eq:rank2-indep-hstar} and applying Chu--Vandermonde $\binom{a + b + 1}{2r} = \sum_{i=0}^{2r} \binom{a + 1}{2r - i}\binom{b}{i}$ cancels both tail sums $i < r$ and $i > r$, leaving only the middle term $\binom{a}{r}\binom{b}{r}$ after Pascal reduction (\id{rank2IndepHStarPoly\_twoClass}). The $c = 1$ and $c = 2$ identities follow by applying the same Chu--Vandermonde cancellation to $\binom{a + b + 2}{2r}$ and $\binom{a + b + 3}{2r}$ and isolating the $c_\ell \in \{1, 2\}$ terms (\id{rank2IndepHStarPoly\_threeClass1}, \id{rank2IndepHStarPoly\_threeClass2}).
+
+For (4b), fix $1 \le a \le b$ and apply the Leibniz rule to $F(x) = x^a (1 + x)^b$:
+\[
+  \frac{1}{a!}\frac{\mathrm{d}^a}{\mathrm{d} x^a}\bigl[x^a (1 + x)^b\bigr]
+  = \sum_{j=0}^a \binom{a}{j}\binom{b}{j} x^j (1 + x)^{b - j}
+  = (1 + x)^b J_{a, b}\!\left(\frac{x}{1 + x}\right)
+\]
+(\id{rodrigues\_jacobi\_identity}). Since $F^{(m)}(0) = 0$ and $F^{(m)}(-1) = 0$ for all $0 \le m < a$ (as $a \le b$), $a$ iterations of Rolle's theorem produce $a$ strictly increasing real roots $-1 < r_1 < r_2 < \dots < r_a < 0$ of $F^{(a)}$ (\id{iterated\_rolle\_roots}). Because $x \mapsto \frac{x}{1 + x}$ is strictly increasing on $(-1, 0)$ with $(1 + r_i)^b > 0$, the M\"obius pullbacks $t_i \coloneqq \frac{r_i}{1 + r_i} \in (-\infty, 0)$ are $a$ distinct real roots of the degree-$a$ polynomial $J_{a, b}(t)$. Since a nonzero polynomial of degree $\le a$ with $a$ distinct real roots splits completely over $\R$, $J_{a, b}$ is real-rooted (\id{jacobiHypergeom\_isRealRooted}).
+
+For (4c), enumerating $D(C_6^{(3)})$ via a pruned computable predicate equivalent to \id{IsDraconian} (\id{isDraconian\_c63\_iff}) evaluates $\Ehr(P_{C_6^{(3)}}, t)$ at $t = 0, \dots, 6$ as $[1,\allowbreak 666,\allowbreak 14208,\allowbreak 106156,\allowbreak 476505,\allowbreak 1580706,\allowbreak 4290496]$, yielding
+\[
+  h^*(P_{C_6^{(3)}}, t) = 1 + 659t + 9567t^2 + 20651t^3 + 8506t^4 + 456t^5
+\]
+(\id{c63\_hStarPoly\_eq}). Evaluating at $t \in \{-20, -3, -1, -1/5, -1/20, 0\}$ yields the exact rational values
+\[
+  \Bigl(-259634379,\; 104728,\; -3692,\; \frac{312924}{3125},\; -\frac{2112171}{200000},\; 1\Bigr),
+\]
+whose signs alternate strictly $(-, +, -, +, -, +)$. Five applications of the intermediate value theorem yield $5$ distinct real roots of this degree-$5$ polynomial, proving real-rootedness while $c_5 = -1$ refutes magic positivity (\id{c63\_separation\_4c}).
+
+\medskip\noindent\textbf{Part (4d) (\id{Problem64.lean}, \id{CubeAug.lean}).}
+For any weight sequence $f : \N \to \Q[w]$, define $g(n) \coloneqq \sum_{\pi \in S_n} \prod_{c \in \cyc(\pi)} f(c)$. Partitioning $\pi \in S_{n+1}$ by the length $c \in \{1, \dots, n+1\}$ of the cycle containing $n + 1$—choosing its $c - 1$ ordered predecessors in $\frac{n!}{(n + 1 - c)!}$ ways and permuting the remaining $n + 1 - c$ elements freely—gives the universal cycle-sum recurrence
+\begin{equation}\label{eq:perm-cycle-rec}
+  g(n + 1) = \sum_{c=1}^{n+1} \frac{n!}{(n + 1 - c)!}\, f(c)\, g(n + 1 - c),
+  \quad\text{i.e.,}\quad
+  (n + 1)\,\frac{g(n + 1)}{(n + 1)!} = \sum_{c=1}^{n+1} f(c)\,\frac{g(n + 1 - c)}{(n + 1 - c)!}
+\end{equation}
+(\id{permCycleSum\_succ}). Taking $f_S(c) = v \sum_{j=1}^c w^j = v\frac{w - w^{c+1}}{1 - w}$, taking the first difference of $(1 - w) k \widetilde{S}_k / k!$ eliminates the geometric sum and yields the three-term recurrence
+\[
+  k\, \frac{\widetilde{S}_k}{k!} = \bigl((k - 1) + (k - 1 + v) w\bigr)\,\frac{\widetilde{S}_{k-1}}{(k-1)!} - (k - 2) w\, \frac{\widetilde{S}_{k-2}}{(k-2)!} \qquad (k \ge 2),
+\]
+which matches the exact three-term recurrence satisfied by $S_k(w; v)$ via $\psi_b(w; v)$ (\id{thawinrakS\_\allowbreak three\_\allowbreak term}), proving $k!\, S_k(w; v) = \widetilde{S}_k(w; v)$ by strong induction (\id{cyclePolyS\_\allowbreak eq\_\allowbreak factorial\_\allowbreak mul\_\allowbreak thawinrakS}). For $T_k(w)$, the identity $\varphi_{d+1}(w) = \frac{1}{d+1}\psi_d(w; 1)$ (\id{phiPoly\_succ\_eq\_psiPoly}) implies $(m + 2) T_{m+1}(w) = w \sum_{j=0}^m S_j(w; 1)$ (\id{thawinrakT\_\allowbreak sum\_thawinrakS}); conversely, applying~\eqref{eq:perm-cycle-rec} with $f_H(c) = \sum_{j=0}^c w^j = 1 + f_S(c)|_{v=1}$ yields $H_m(w) \coloneqq \sum_{\pi \in S_m} \prod_{c \in \cyc(\pi)} \sum_{j=0}^c w^j = m! \sum_{j=0}^m S_j(w; 1)$ by induction on $m$, giving $(k + 1)!\, T_k(w) = k w H_{k-1}(w) = \widetilde{T}_k(w)$ (\id{cyclePolyT\_\allowbreak eq\_factorial\_mul\_\allowbreak thawinrakT}).
+
+Next, since $\Delta_{\{j\}}^0 = [0, 1] \mathbf{e}_j$, the Minkowski sum of $P_G(\mathbf{y})$ with $\sum_{j=1}^n \Delta_{\{j\}}^0 = [0, 1]^n$ equals $P_{G \sqcup I_n}(\mathbf{y}, \mathbf{1})$ directly as sets in $\R^n$ (\id{minkowskiPolytope\_cubeAug\_eq}), proving~\eqref{eq:cube-geom}. To prove~\eqref{eq:cube-mag}, let $D^+(H)$ denote the set of \emph{strictly positive} $H$-draconian sequences ($a_i \ge 1$ for all $i$). For any bipartite graph $H$ on $p$ left vertices ($p \le n$) and $n$ right vertices, decomposing $|D(H[A, B])|$ and $|D^*(H[A, B])|$ by support subsets via the dual-draconian bijection (\id{card\_genDraconian\_eq\_dual}) and applying double Boolean M\"obius inversion across induced subgraphs $A \subseteq L, B \subseteq R$ establishes the \emph{Positive Draconian Cube-Augmentation Law} (\id{posDraconian\_cube\_aug\_law}):
+\[
+  \sum_{T \subseteq [n]} t^{|T|} |D^+(H \setminus T)| = (t + 1)^{n - p} |D^+(H)| \qquad (\forall t \in \N).
+\]
+Summing over all support subsets of cloned left vertices of $G$ decomposes the Ehrhart polynomial of $P_{G \sqcup I_n}(\mathbf{y}, \mathbf{1})$ as
+\begin{align*}
+  \Ehr_{G \sqcup I_n}(\mathbf{y}, \mathbf{1}; t)
+  &= \sum_{\mathbf{k} \in D(G)} (t + 1)^{n - |\mathbf{k}|} \prod_{i=1}^m Q_{k_i}(t; y_i), \\
+  Q_k(t; v) &\coloneqq \sum_{b=1}^k \binom{k - 1}{b - 1}\binom{v t}{b} (t + 1)^{k - b} \qquad (k \ge 1)
+\end{align*}
+with $Q_0(t; v) \coloneqq 1$ (\id{pgEhrhartPoly\_\allowbreak cubeAug\_eq}). As $\Mag_1(t + 1, w) = 1$ and $\Mag_k(Q_k(t; v), w) = S_k(w; v)$ directly from $\Mag_b(\binom{v t}{b}, w) = \psi_b(w; v)$ (\id{magicPoly\_qPoly}), multiplicativity of $\Mag$ immediately gives~\eqref{eq:cube-mag}. Multiplying by $n!$, noting that $\prod_{i=1}^m k_i! \mid |\mathbf{k}|! \mid n!$ whenever $\mathbf{k} \in D(G)$ (so $\frac{n!}{\prod_i k_i!} \in \N$), and substituting~\eqref{eq:prob64-TS} yields~\eqref{eq:cube-int}. Since every $\widetilde{S}_k(w; v)$ has strictly nonnegative integer coefficients, $P_G(\mathbf{y}) + [0, 1]^n$ is unconditionally magic positive (\id{cubeAug\_magicPoly\_and\_integrality}).
+\end{proof}
+
+\begin{proposition}[Non-Vacuity Witnesses $\mathrm{NV1}$--$\mathrm{NV5}$; \id{NonVacuitySpec} / \id{nonVacuitySpec}]\label{prop:nv}
+All predicates in Theorems~\ref{thm:main1}--\ref{thm:main4} are non-vacuously inhabited by concrete kernel-checked witnesses:
+\begin{enumerate}[label=\textup{(NV\arabic*)},leftmargin=*,itemsep=1pt]
+  \item $\mathbf{1} \in P_{C_6^{(3)}}$, $\mathbf{1} \in P_{C_6^{(3)}} \cap \Z^6$, and $|P_{C_6^{(3)}} \cap \Z^6| = 666$.
+  \item $\mathbf{1} \in P_{\pathgraph_6}$ and $\pathgraph_6$ has exactly $15$ edges.
+  \item $P_{\pathgraph_3}$ is magic positive in dimension $3$, whereas the Remark~6.2 simplex $\Delta_{[3]}^0$ satisfies $\mathbf{1} \notin \Delta_{[3]}^0$ and $c_1(\Delta_{[3]}^0) = -7/6$.
+  \item $M(3, 561, 600)$ has surjective class map with exact class sizes $(3, 561, 600)$, valid Edmonds polymatroid rank function, and $\mathbf{0} \in I(M(3, 561, 600)) \subset \R^{1164}$.
+  \item Both $J_{2, 3}(t) = 1 + 6t + 3t^2$ and $h^*(P_{C_6^{(3)}}, t)$ are real-rooted, with $[t^1]h^*(P_{C_6^{(3)}}, t) = 659$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Each witness is verified directly from Theorems~\ref{thm:main1}--\ref{thm:main4} and exact finite arithmetic (\id{Boundaries.lean:1051}): $\mathrm{NV1}$ from Postnikov's formula and \id{c63\_ehr\_vals\_kernel}; $\mathrm{NV2}$ by direct edge count $3 + 3 + 3 + 3 + 2 + 1 = 15$; $\mathrm{NV3}$ from Theorem~\ref{thm:main2}(2a) and $H_3 - 3 = \frac{11}{6} - 3 = -\frac{7}{6}$ (no right-saturating matching exists with $m = 1 < 3$); $\mathrm{NV4}$ from \id{threeClassMap\_classSize} and $\rk(\emptyset) = 0$; and $\mathrm{NV5}$ from Theorem~\ref{thm:main4}(4b)--(4c).
+\end{proof}
+
+% =====================================================================
+\section{Formal Verification Architecture, Transparency, and Open Boundaries}\label{sec:verification}
+% =====================================================================
+
+\paragraph{Lean~4.36.0 + Mathlib4 formalization.}
+The complete proof library lives in independent namespace \id{PreorderFilter} across $13$ strictly acyclic Lean~4.36.0 \texttt{module}-header declaration modules ($16{,}721$ lines, $915{,}837$ bytes, max $2{,}409$ lines in \id{Rank2Bridge.lean}; $369$ source theorems, $391$ non-internal kernel theorems, $618$ non-internal / $2{,}718$ total kernel declarations) plus a $27$-line zero-declaration thin root barrel \id{PreorderFilter.lean} ($16{,}748$ total lines), pinned to Lean~4.36.0 and Mathlib4 \texttt{v4.36.0} (\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}). Every mathematical definition and all five headline \texttt{: Prop} specifications are isolated in the proof-free, Mathlib-only module \id{PreorderFilter/Statement.lean} ($576$ lines, $33{,}843$ bytes, full SHA-256 recorded in \id{REVIEW\_GUIDE.md}, $8$ explicit \texttt{public import Mathlib.*} lines, $0$ user theorems) and discharged verbatim in \id{PreorderFilter/Master.lean} (\id{preorderFilterMaster}). Independent trust auditing runs via:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \id{scripts/\allowbreak check\_axioms.lean}: fail-closed Tier~0 \texttt{.olean} isolation of \id{PreorderFilter.\allowbreak Statement}, compile-time specification locks, Tier~1a/1b computability auditing across $45$ exported computable definitions ($27$ real/\id{Finset}/spec defs under standard three axioms and $18$ strictly choice-free discrete defs inside \texttt{[propext, Quot.sound]}), Tier~2 axiom auditing across $70$ principal theorems covering all $12$ proof modules (strictly inside \texttt{[propext, Classical.choice, Quot.sound]}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{maxHeartbeats}), and Tier~3 extended source guard across all $15$ non-exempt \texttt{.lean} files verifying zero compiler overrides (\texttt{unsafe}, \texttt{implemented\_by}, \texttt{extern}, \texttt{csimp}) and zero meta/IO/partial tokens (\texttt{partial}, \texttt{initialize}, \texttt{run\_cmd}, \texttt{IO.}, \texttt{Lean.Elab}, \texttt{opaque}, \texttt{macro}, \texttt{syntax}).
+  \item \id{scripts/\allowbreak specification\_\allowbreak checks.lean} (zero \texttt{IO.}) and sequential \id{lake env leanchecker -v} kernel replay across all $13$ declaration modules, plus \id{formalization.yaml} (v0.4) and \id{REVIEW\_GUIDE.md} (containing the $3$-column boundary sheet, full \id{Statement.lean} SHA-256, and Manuscript-to-Lean Deviations).
+\end{itemize}
+
+\paragraph{Standalone pure-stdlib Zero-Float Python verification and exploratory solver disclosure.}
+The companion suite \id{verify/verify\_preorder\_filter.py} (\id{verify/test\_verify.py}, $7$ pytest tests, $< 1\text{s}$) uses $100\%$ Python~3.10+ standard library only under strict Zero-Float exact arithmetic (\id{fractions.Fraction} and arbitrary-precision integers, zero float literals or true-division operators, \id{max\_abs\_error = "0"}). Preliminary exploratory scripts were used solely for heuristic candidate-parameter discovery prior to exact verification and are not shipped as proof evidence.
+
+\paragraph{AI-assistance and methodology disclosure.}
+In the spirit of full scientific transparency, proof exploration, exact Python verification coding, Lean~4 formalization, and manuscript drafting were predominantly AI-assisted using Google Antigravity under the author's direction. The human author directed problem selection, soundness constraints, line-by-line auditing of \id{PreorderFilter/Statement.lean} against the rendered PDF of~\cite{Thawinrak2026}, prior-art attribution separating~\cite{Fu2026,AFM2026} and classical literature, and explicit preservation of Lean-vs-prose conventions and open boundaries.
+
+\paragraph{Preserved open boundaries.}
+Four natural questions remain open and are explicitly not claimed:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Full magic positivity of $P_G(\mathbf{y})$ in dimensions $n \in \{4, 5\}$ for interior coefficients $c_2, c_3$ and arbitrary $m > n, \mathbf{y} \ge 1$ (Theorem~\ref{thm:main2} settles $n \le 3$ completely and $c_{n-1}(P_G) \ge 0$ for all $n \le 5, m = n, \mathbf{y} = \mathbf{1}$).
+  \item Whether uniform dilations $y_1, \dots, y_m \ge 2$ on all coordinates (such as $2 P_G$) restore magic positivity for every bipartite graph $G$ with $\mathbf{1} \in P_G$.
+  \item Unconditional real-rootedness of $h^*(I(M(c, a, b)), t)$ for $c \in \{1, 2\}$ across all $1 \le a \le b$, as well as determining the minimal dimension $n < 1164$ of a general integral polymatroid counterexample to Conjecture~6.3.
+  \item Direct bijective translation of the Problem~6.4 cycle-colored permutation model for $n!\, c_i$ onto a ``lucky''-type statistic directly on $\tau$-parking words $\mathcal{W}_\tau$.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABD2010}
+F.~Ardila, C.~Benedetti, and J.~Doker.
+\newblock Matroid polytopes and their volumes.
+\newblock \emph{Discrete \& Computational Geometry}, 43(4):841--854, 2010.
+\newblock \href{https://doi.org/10.48550/arXiv.0810.3947}{doi:10.48550/arXiv.0810.3947}.
+
+\bibitem{Athanasiadis2018}
+C.~A.~Athanasiadis.
+\newblock Gamma-positivity in combinatorics and geometry.
+\newblock \emph{S\'eminaire Lotharingien de Combinatoire}, 77:B77i, 64~pp., 2018.
+\newblock \texttt{arXiv:1711.05983}.
+
+\bibitem{AFM2026}
+N.~Avila, L.~Ferroni, and A.~H.~Morales.
+\newblock Luck and magic for Pitman--Stanley polytopes and parking functions.
+\newblock Preprint, Apr.\ 2026. \texttt{arXiv:2603.19194v2}.
+
+\bibitem{BeckRobins2015}
+M.~Beck and S.~Robins.
+\newblock \emph{Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra}, 2nd ed.
+\newblock Springer, New York, 2015.
+
+\bibitem{Branden2006}
+P.~Br\"and\'en.
+\newblock On linear transformations preserving the P\'olya frequency property.
+\newblock \emph{Transactions of the American Mathematical Society}, 358(8):3697--3716, 2006.
+\newblock \href{https://doi.org/10.1090/S0002-9947-06-03856-6}{doi:10.1090/S0002-9947-06-03856-6}.
+
+\bibitem{Branden2015}
+P.~Br\"and\'en.
+\newblock Unimodality, log-concavity, real-rootedness and beyond.
+\newblock In \emph{Handbook of Enumerative Combinatorics}, pp.~437--483. CRC Press, 2015.
+\newblock \href{https://doi.org/10.1201/B18255-10}{doi:10.1201/B18255-10}.
+
+\bibitem{CastilloLiu2018}
+F.~Castillo and F.~Liu.
+\newblock Berline--Vergne valuation and generalized permutohedra.
+\newblock \emph{Discrete \& Computational Geometry}, 60(4):885--908, 2018.
+\newblock \href{https://doi.org/10.1007/s00454-018-0033-9}{doi:10.1007/s00454-018-0033-9}.
+
+\bibitem{DLHK2009}
+J.~A.~De~Loera, D.~C.~Haws, and M.~K\"oppe.
+\newblock Ehrhart polynomials of matroid polytopes and polymatroids.
+\newblock \emph{Discrete \& Computational Geometry}, 42(4):670--702, 2009.
+\newblock \href{https://doi.org/10.1007/s00454-008-9080-z}{doi:10.1007/s00454-008-9080-z}.
+
+\bibitem{demoura2021}
+L.~de~Moura and S.~Ullrich.
+\newblock The Lean~4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE~28}, LNCS 12699, pp.~625--635, 2021.
+
+\bibitem{Edmonds1970}
+J.~Edmonds.
+\newblock Submodular functions, matroids, and certain polyhedra.
+\newblock In \emph{Combinatorial Structures and Their Applications}, pp.~69--87. Gordon and Breach, New York, 1970.
+
+\bibitem{Ehrhart1962}
+E.~Ehrhart.
+\newblock Sur les poly\`edres rationnels homoth\'etiques \`a $n$ dimensions.
+\newblock \emph{Comptes Rendus de l'Acad\'emie des Sciences, Paris}, 254:616--618, 1962.
+
+\bibitem{Ferroni2022Dcg}
+L.~Ferroni.
+\newblock On the Ehrhart polynomial of minimal matroids.
+\newblock \emph{Discrete \& Computational Geometry}, 68(1):255--273, 2022.
+\newblock \href{https://doi.org/10.1007/s00454-021-00313-4}{doi:10.1007/s00454-021-00313-4}.
+
+\bibitem{Ferroni2022Aim}
+L.~Ferroni.
+\newblock Matroids are not Ehrhart positive.
+\newblock \emph{Advances in Mathematics}, 402:108337, 2022.
+\newblock \href{https://doi.org/10.1016/j.aim.2022.108337}{doi:10.1016/j.aim.2022.108337}.
+
+\bibitem{FerroniHigashitani2024}
+L.~Ferroni and A.~Higashitani.
+\newblock Examples and counterexamples in Ehrhart theory.
+\newblock \emph{EMS Surveys in Mathematical Sciences}, 2024.
+\newblock \href{https://doi.org/10.4171/EMSS/86}{doi:10.4171/EMSS/86}.
+
+\bibitem{FJS2022}
+L.~Ferroni, K.~Jochemko, and B.~Schr\"oter.
+\newblock Ehrhart polynomials of rank two matroids.
+\newblock \emph{Advances in Applied Mathematics}, 141:102410, 2022.
+\newblock \href{https://doi.org/10.1016/j.aam.2022.102410}{doi:10.1016/j.aam.2022.102410}.
+
+\bibitem{FerroniSchroter2024}
+L.~Ferroni and B.~Schr\"oter.
+\newblock Valuative invariants for large classes of matroids.
+\newblock \emph{Journal of the London Mathematical Society}, 110(3):e12984, 2024.
+\newblock \href{https://doi.org/10.1112/jlms.12984}{doi:10.1112/jlms.12984}.
+
+\bibitem{Fu2026}
+H.~Fu.
+\newblock Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart $h^*$-polynomials.
+\newblock Preprint, rev.\ Nov.\ 2026. \texttt{arXiv:2609.37439v2}.
+
+\bibitem{Katzman2005}
+M.~Katzman.
+\newblock The Hilbert series of algebras of the Veronese type.
+\newblock \emph{Communications in Algebra}, 33(4):1141--1146, 2005.
+\newblock \href{https://doi.org/10.1081/AGB-200053828}{doi:10.1081/AGB-200053828}.
+
+\bibitem{mathlib2020}
+The mathlib Community.
+\newblock The Lean mathematical library.
+\newblock In \emph{Proc.\ 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP~2020)}, pp.~367--381, 2020.
+
+\bibitem{PitmanStanley2002}
+J.~Pitman and R.~P.~Stanley.
+\newblock A polytope related to empirical distributions, plane trees, parking functions, and the associahedron.
+\newblock \emph{Discrete \& Computational Geometry}, 27(4):603--634, 2002.
+\newblock \href{https://doi.org/10.1007/s00454-002-2776-6}{doi:10.1007/s00454-002-2776-6}.
+
+\bibitem{Postnikov2009}
+A.~Postnikov.
+\newblock Permutohedra, associahedra, and beyond.
+\newblock \emph{International Mathematics Research Notices}, 2009(6):1026--1106, 2009.
+\newblock \href{https://doi.org/10.1093/imrn/rnn153}{doi:10.1093/imrn/rnn153}.
+
+\bibitem{PRW2008}
+A.~Postnikov, V.~Reiner, and L.~Williams.
+\newblock Faces of generalized permutohedra.
+\newblock \emph{Documenta Mathematica}, 13:207--273, 2008.
+\newblock \href{https://doi.org/10.4171/DM/248}{doi:10.4171/DM/248}.
+
+\bibitem{Stanley1980}
+R.~P.~Stanley.
+\newblock Decompositions of rational convex polytopes.
+\newblock \emph{Annals of Discrete Mathematics}, 6:333--342, 1980.
+\newblock \href{https://doi.org/10.1016/S0167-5060(08)70717-9}{doi:10.1016/S0167-5060(08)70717-9}.
+
+\bibitem{Stanley1986}
+R.~P.~Stanley.
+\newblock Two poset polytopes.
+\newblock \emph{Discrete \& Computational Geometry}, 1(1):9--23, 1986.
+\newblock \href{https://doi.org/10.1007/BF02187680}{doi:10.1007/BF02187680}.
+
+\bibitem{Stanley1989}
+R.~P.~Stanley.
+\newblock Log-concave and unimodal sequences in algebra, combinatorics, and geometry.
+\newblock \emph{Annals of the New York Academy of Sciences}, 576(1):500--535, 1989.
+\newblock \href{https://doi.org/10.1111/j.1749-6632.1989.tb16434.x}{doi:10.1111/j.1749-6632.1989.tb16434.x}.
+
+\bibitem{Thawinrak2026}
+W.~Thawinrak.
+\newblock Preorder-filter polytopes: Lattice-point enumeration, magic positivity, and beyond.
+\newblock Preprint, Dec.\ 2026. \texttt{arXiv:2612.13314v1}.
+
+\bibitem{Welsh1976}
+D.~J.~A.~Welsh.
+\newblock \emph{Matroid Theory}.
+\newblock Academic Press, London, 1976.
+
+\end{thebibliography}
+
+\end{document}
