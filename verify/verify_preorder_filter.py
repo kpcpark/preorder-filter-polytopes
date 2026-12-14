@@ -930,7 +930,9 @@ def audit_lean_manifest_static(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         if not fp.is_file():
             violations.append(f"Missing module: {spec.rel_path}")
             continue
-        raw = fp.read_bytes()
+        raw_disk = fp.read_bytes()
+        # Accept exact archival CRLF bytes or pure-LF Git checkout bytes (reject mixed EOLs).
+        raw = raw_disk.replace(b"\n", b"\r\n") if b"\r" not in raw_disk else raw_disk
         text = raw.decode("utf-8")
         lines = text.splitlines()
         sha = hashlib.sha256(raw).hexdigest()
@@ -997,7 +999,12 @@ def audit_lean_manifest_static(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         max_lines = max(max_lines, len(lines))
 
     barrel_fp = repo_root.joinpath("PreorderFilter.lean")
-    barrel_raw = barrel_fp.read_bytes()
+    barrel_disk = barrel_fp.read_bytes()
+    barrel_raw = (
+        barrel_disk.replace(b"\r\n", b"\n")
+        if b"\r\n" in barrel_disk and b"\n" not in barrel_disk.replace(b"\r\n", b"")
+        else barrel_disk
+    )
     barrel_lines = len(barrel_raw.decode("utf-8").splitlines())
     barrel_sha = hashlib.sha256(barrel_raw).hexdigest()
     if barrel_lines != EXPECTED_BARREL_LINES or len(barrel_raw) != EXPECTED_BARREL_BYTES or barrel_sha != EXPECTED_BARREL_SHA256:
