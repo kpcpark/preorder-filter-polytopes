@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PreorderFilter.mainTheorem1Spec",
+    "PreorderFilter.mainTheorem2Spec",
+    "PreorderFilter.mainTheorem3Spec",
+    "PreorderFilter.mainTheorem4Spec",
+    "PreorderFilter.nonVacuitySpec",
+    "PreorderFilter.preorderFilterMaster",
+    "PreorderFilter.universal_disproofs_and_cube_aug"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
