@@ -11,7 +11,7 @@ sources:
     authors: ["Yoon-Jong Lee"]
     id: "doi:10.5281/zenodo.25173029"
     type: "original-proof"
-    relationship: "formalizes"
+    relationship: "other"
     note: "Primary formalization and companion self-contained manuscript (paper/Main.tex); archival Zenodo release v1.0.0 (Version DOI: 10.5281/zenodo.25173029; Concept DOI: 10.5281/zenodo.25173028). All headline theorem specifications are isolated in proof-free PreorderFilter/Statement.lean (576 lines, 8 explicit public Mathlib-only imports, SHA-256 bfb33d72d3cf65e7bc3eb6a219113d2c72222cdaa69399fbb68a7db53ff4c582) and proved verbatim in PreorderFilter/Master.lean."
     license: "MIT"
   - title: "Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond"
