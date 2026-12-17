@@ -14,9 +14,16 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 
 Self-contained Mathlib-only Palomar Registry challenge specification mirroring
 `PreorderFilter/Statement.lean` verbatim together with the seven headline theorem
-signatures proved in `PreorderFilter/Master.lean` (Zenodo `doi:10.5281/zenodo.25173029`,
-resolving Conjectures 6.1 and 6.3 and the cycle-colored permutation integrality model of
-Problem 6.4 in Warut Thawinrak, `arXiv:2612.13314v1`).
+signatures proved in `PreorderFilter/Master.lean` (companion manuscript
+`doi:10.5281/zenodo.25173029`, source-based formalization).
+
+Source-based provenance: this challenge combines an independent real convex-hull proof of
+Postnikov's Theorem 11.3 (`doi:10.1093/imrn/rnn153`, using zero custom axioms and relying
+solely on Lean's permitted standard axioms `propext`, `Classical.choice`, `Quot.sound`),
+adaptation/reproduction of Thawinrak's `Corollary 1.3` cube-augmentation magic positivity
+(`arXiv:2612.13314v1`), classical Ehrhart–Stanley `h*` binomial-basis (`(3a)`) and Jacobi
+polynomial real-rootedness (`(4b)`) results, and new resolutions of Conjectures 6.1 and 6.3
+and the cycle-colored permutation integrality identities for Problem 6.4.
 
 All mathematical definitions, structures, and `: Prop` specifications carry zero `sorry`;
 only the seven target theorem declarations listed in `comparator.json` use `sorry`.
@@ -324,10 +331,12 @@ noncomputable def cyclePolyS (v k : ℕ) : Polynomial ℚ :=
 
 /-! ### 6. Headline Theorem Specifications (Proved Verbatim in `PreorderFilter/Master.lean`) -/
 
-/-- **Main Theorem 1:** Self-contained real-polytope Postnikov Theorem 11.3 (`0` axioms),
-universal magic boundary laws and `n ≥ 2` `c_{n-1}` Euler-characteristic formula, and
-universal infinite disproofs of Thawinrak `Conjecture 6.1` (`C_n^(k)`, acyclic `path3_n`,
-and non-unit weighted `C_n^(3) ⊔ K_{1,1}`). -/
+/-- **Main Theorem 1:** Independent real-polytope proof of Postnikov Theorem 11.3 (zero custom
+axioms; relying solely on Lean's standard permitted axioms `propext`, `Classical.choice`,
+`Quot.sound`), universal magic boundary laws and `n ≥ 2` `c_{n-1}` Euler-characteristic
+formula, and universal infinite disproofs of the bipartite `P_G` formulations of Thawinrak
+`Conjecture 6.1` (`C_n^(k)`, unit-weight directed-acyclic `path3_n`, and non-unit weighted
+`C_n^(3) ⊔ K_{1,1}`). -/
 def MainTheorem1Spec : Prop :=
   -- (1a) Real convex-hull polytope = Edmonds polymatroid + Postnikov Theorem 11.3
   (∀ (m n : ℕ) (G : BipartiteGraph m n) (y : Fin m → ℕ),
@@ -374,10 +383,12 @@ def MainTheorem1Spec : Prop :=
       -(((Y : ℚ) - 1) * ((n : ℚ) * ((n : ℚ) - 5) / 6)) ∧
     ¬ IsMagicPositive (n + 1) (pgEhrhartPoly (circulantDisjointEdge n) (weightUnitLast n Y)))
 
-/-- **Main Theorem 2:** Sharp dimensional threshold for Conjecture 6.1:
-complete positive proof for all $n \in \{1, 2, 3\}$ (arbitrary $m$, arbitrary $\mathbf{y} \ge 1$),
-and complete nonnegativity of $c_{n-1}(P_G)$ for all $n \in \{2, 3, 4, 5\}$ ($m = n, \mathbf{y} = \mathbf{1}$),
-pinning $n = 6$ as the exact minimal dimension (for $m = n, \mathbf{y} = \mathbf{1}$) for $c_{n-1}(P_G) < 0$. -/
+/-- **Main Theorem 2:** Dimensional threshold for Conjecture 6.1:
+complete positive proof for all $n \in \{1, 2, 3\}$ (arbitrary $m$, arbitrary $\mathbf{y} \ge 1$,
+$\mathbf{1} \in P_G$), complete nonnegativity of $c_{n-1}(P_G)$ for all $n \in \{2, 3, 4, 5\}$
+(square $m = n$, unit weights $\mathbf{y} = \mathbf{1}$, $\mathbf{1} \in P_G$), pinning $n = 6$
+as the exact minimal dimension specifically for $c_{n-1}(P_G) < 0$ among square, unit-weight
+instances with $\mathbf{1} \in P_G$ (full magic positivity in $n \in \{4, 5\}$ remains open). -/
 def MainTheorem2Spec : Prop :=
   (∀ (m n : ℕ) (G : BipartiteGraph m n) (y : Fin m → ℕ),
     1 ≤ n → n ≤ 3 → MinkowskiPolytopeContainsOne G → (∀ i, 1 ≤ y i) →
@@ -388,13 +399,15 @@ def MainTheorem2Spec : Prop :=
   (MinkowskiPolytopeContainsOne (circulantGraph 6 3) ∧
     (magicPoly 6 (pgEhrhartPoly (circulantGraph 6 3) (fun _ => 1))).coeff 5 = -1)
 
-/-- **Main Theorem 3:** Universal rank-2 matroid independence–base bridge (extending
-Houshan Fu `arXiv:2609.37439v2` base-polytope machinery to full-dimensional 0/1 integral
-polymatroids with threshold $c = 4 \to 3$), concrete disproof of Thawinrak `Conjecture 6.3`
-via $I(M(3, 561, 600)) \subset \mathbb{R}^{1164}$, and unconditional effective infinite family
-disproof for all $a \ge 10^{15}$ via $I(M(3, a, a + 29))$. -/
+/-- **Main Theorem 3:** Classical Ehrhart–Stanley `h*` binomial-basis identity `(3a)`, closed-form
+`h*(I(M))` `(3b)`, exact `h*`-polynomial coefficient identities with additive corrections linking
+full-dimensional `I(M)` to connected codimension-1 base polytopes `(3c)`–`(3d)` (motivated by
+Houshan Fu `arXiv:2609.37439v2`), and separate Laguerre-inequality certificates disproving
+Thawinrak `Conjecture 6.3` concretely via $I(M(3, 561, 600)) \subset \mathbb{R}^{1164}$ and
+unconditionally for all $a \ge 10^{15}$ via $I(M(3, a, a + 29))$ at exhibited class size $c = 3$
+($c \in \{1, 2\}$ open). -/
 def MainTheorem3Spec : Prop :=
-  -- (3a) Exact h*-polynomial binomial-basis characterization
+  -- (3a) Classical Ehrhart-Stanley h*-polynomial binomial-basis characterization
   (∀ (d : ℕ) (p : Polynomial ℚ), p.natDegree ≤ d →
     ∀ t : ℕ, p.eval (t : ℚ) =
       ∑ j ∈ Finset.range (d + 1),
@@ -439,9 +452,10 @@ def MainTheorem3Spec : Prop :=
       ¬ IsRealRooted (hStarPoly (3 + a + (a + 29)) ehr))
 
 /-- **Main Theorem 4:** Exact $c \in \{0, 1, 2\}$ rank-2 independence $J$-polynomial formulas,
-unconditional $c = 0$ Rodrigues + Rolle real-rootedness, explicit 6D magic-vs-real-rooted
-separation inside $\mathbf{1} \in P_G$, and Problem 6.4 exact cycle-colored permutation
-integrality model for $T_k$, $S_k$, and $P_G(\mathbf{y}) + [0, 1]^n$. -/
+self-contained Rodrigues + Rolle + Möbius proof of classical Jacobi real-rootedness (`c = 0`),
+explicit 6D magic-vs-real-rooted separation inside $\mathbf{1} \in P_G$, Problem 6.4 exact
+cycle-colored permutation integrality identities for $T_k$, $S_k$, and $P_G(\mathbf{y}) + [0, 1]^n$,
+and reproduction of Thawinrak `Corollary 1.3` unconditional cube-augmentation magic positivity. -/
 def MainTheorem4Spec : Prop :=
   -- (4a) Exact c = 0, 1, 2 J-polynomial formulas
   (∀ a b : ℕ, 1 ≤ a → a ≤ b →
@@ -450,7 +464,7 @@ def MainTheorem4Spec : Prop :=
     rank2IndepHStarPoly (threeClassMap 2 a b) =
       jacobiHypergeom (a + 2) (b + 2) - Polynomial.X * jacobiHypergeom (a + 1) (b + 1) -
         Polynomial.C 3 * Polynomial.X - Polynomial.C ((a + b : ℕ) : ℚ) * Polynomial.X ^ 2) ∧
-  -- (4b) Universal c = 0 real-rootedness via Rodrigues + Rolle + Möbius pullback
+  -- (4b) Classical c = 0 Jacobi real-rootedness via Rodrigues + Rolle + Möbius pullback
   (∀ a b : ℕ, 1 ≤ a → a ≤ b → IsRealRooted (jacobiHypergeom a b)) ∧
   -- (4c) Explicit 6D separation inside 1 ∈ P_G: C_6^(3) fails magic positivity yet h* IS real-rooted
   (MinkowskiPolytopeContainsOne (circulantGraph 6 3) ∧
@@ -502,22 +516,25 @@ def NonVacuitySpec : Prop :=
 
 /-! ### 7. Palomar Target Theorems (Proved in `PreorderFilter/Master.lean`) -/
 
-/-- **Main Theorem 1:** Self-contained Postnikov Theorem 11.3, universal magic boundary laws,
-    and universal infinite disproofs of Thawinrak `Conjecture 6.1`. -/
+/-- **Main Theorem 1:** Independent proof of Postnikov Theorem 11.3 (zero custom axioms; standard
+    Lean axioms only), universal magic boundary laws, and universal infinite disproofs of the
+    bipartite `P_G` formulations of Thawinrak `Conjecture 6.1`. -/
 theorem mainTheorem1Spec : MainTheorem1Spec := by sorry
 
-/-- **Main Theorem 2:** Sharp dimensional threshold for `Conjecture 6.1` (`n ≤ 3` positive,
-    `n ≤ 5` `c_{n-1} ≥ 0`, sharp 6D counterexample `C_6^(3)`). -/
+/-- **Main Theorem 2:** Dimensional threshold for `Conjecture 6.1` (`n ≤ 3` positive,
+    `n ≤ 5` `c_{n-1} ≥ 0` for square unit-weight instances with `1 ∈ P_G`, and minimal 6D
+    `c_5 = -1` counterexample `C_6^(3)` in that class). -/
 theorem mainTheorem2Spec : MainTheorem2Spec := by sorry
 
-/-- **Main Theorem 3:** Universal rank-2 independence–base bridges, concrete 0/1 disproof
-    `I(M(3, 561, 600))`, and effective infinite family disproof `∀ a ≥ 10^15, I(M(3, a, a + 29))`
-    of Thawinrak `Conjecture 6.3`. -/
+/-- **Main Theorem 3:** Classical `h*` binomial-basis identity, rank-2 independence–base
+    coefficient identities with additive corrections, and separate Laguerre certificates
+    disproving Thawinrak `Conjecture 6.3` via `I(M(3, 561, 600))` and `∀ a ≥ 10^15, I(M(3, a, a + 29))`. -/
 theorem mainTheorem3Spec : MainTheorem3Spec := by sorry
 
-/-- **Main Theorem 4:** Exact `c ≤ 2` `J`-formulas, `c = 0` Rodrigues real-rootedness,
-    6D magic-vs-real-rooted separation on `C_6^(3)`, and Problem 6.4 cycle-colored permutation
-    integrality for `T_k`, `S_k`, and `P_G(y) + [0, 1]^n`. -/
+/-- **Main Theorem 4:** Exact `c ≤ 2` `J`-formulas, classical `c = 0` Jacobi real-rootedness,
+    6D magic-vs-real-rooted separation on `C_6^(3)`, Problem 6.4 cycle-colored permutation
+    integrality for `T_k`, `S_k`, and `P_G(y) + [0, 1]^n`, and Thawinrak `Corollary 1.3`
+    cube-augmentation magic positivity. -/
 theorem mainTheorem4Spec : MainTheorem4Spec := by sorry
 
 /-- **Non-Vacuity (`NV1`–`NV5`):** Concrete kernel-verified witnesses across all specifications. -/
