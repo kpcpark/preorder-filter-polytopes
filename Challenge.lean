@@ -17,13 +17,19 @@ Self-contained Mathlib-only Palomar Registry challenge specification mirroring
 signatures proved in `PreorderFilter/Master.lean` (companion manuscript
 `doi:10.5281/zenodo.25173029`, source-based formalization).
 
-Source-based provenance: this challenge combines an independent real convex-hull proof of
-Postnikov's Theorem 11.3 (`doi:10.1093/imrn/rnn153`, using zero custom axioms and relying
-solely on Lean's permitted standard axioms `propext`, `Classical.choice`, `Quot.sound`),
+Source-based provenance: this challenge combines a self-contained proof (no custom axioms;
+relying solely on Lean's permitted standard axioms `[propext, Classical.choice, Quot.sound]`)
+of the origin-adjoined form of Postnikov's lattice-point enumeration formula (Thawinrak
+`Lemma 2.5`, adapting Postnikov 2009 `Theorem 11.3`, `doi:10.1093/imrn/rnn153` from trimmed
+generalized permutohedra to origin-adjoined simplices $\Delta_I^0 = \operatorname{conv}(\{0\} \cup \{e_k : k \in I\})$),
 adaptation/reproduction of Thawinrak's `Corollary 1.3` cube-augmentation magic positivity
 (`arXiv:2612.13314v1`), classical Ehrhart–Stanley `h*` binomial-basis (`(3a)`) and Jacobi
-polynomial real-rootedness (`(4b)`) results, and new resolutions of Conjectures 6.1 and 6.3
-and the cycle-colored permutation integrality identities for Problem 6.4.
+polynomial real-rootedness (`(4b)`) results, disproofs of Conjectures 6.1 (bipartite `P_G`)
+and 6.3 (via separate Laguerre certificates at exhibited `c = 3`), and the building-block
+(`T_k`, `S_k`) and cube-augmented (`P_G(y) + [0, 1]^n`) cycle-colored permutation integrality
+identities for Problem 6.4 (without formalizing a `Q_τ` link). Note that `magicPoly n`
+throughout uses ambient degree `n = |R|` (coinciding with intrinsic dimension whenever `P_G(y)`
+is full-dimensional).
 
 All mathematical definitions, structures, and `: Prop` specifications carry zero `sorry`;
 only the seven target theorem declarations listed in `comparator.json` use `sorry`.
@@ -331,14 +337,15 @@ noncomputable def cyclePolyS (v k : ℕ) : Polynomial ℚ :=
 
 /-! ### 6. Headline Theorem Specifications (Proved Verbatim in `PreorderFilter/Master.lean`) -/
 
-/-- **Main Theorem 1:** Independent real-polytope proof of Postnikov Theorem 11.3 (zero custom
-axioms; relying solely on Lean's standard permitted axioms `propext`, `Classical.choice`,
-`Quot.sound`), universal magic boundary laws and `n ≥ 2` `c_{n-1}` Euler-characteristic
-formula, and universal infinite disproofs of the bipartite `P_G` formulations of Thawinrak
+/-- **Main Theorem 1:** Self-contained proof (no custom axioms; relying solely on Lean's
+standard permitted axioms `[propext, Classical.choice, Quot.sound]`) of the origin-adjoined
+Postnikov lattice-point enumeration formula (Thawinrak `Lemma 2.5`), universal ambient
+degree-`n` magic boundary laws (`n = |R|`) and `n ≥ 2` `c_{n-1}` Euler-characteristic formula,
+and universal infinite disproofs of the bipartite `P_G` formulations of Thawinrak
 `Conjecture 6.1` (`C_n^(k)`, unit-weight directed-acyclic `path3_n`, and non-unit weighted
 `C_n^(3) ⊔ K_{1,1}`). -/
 def MainTheorem1Spec : Prop :=
-  -- (1a) Real convex-hull polytope = Edmonds polymatroid + Postnikov Theorem 11.3
+  -- (1a) Real convex-hull polytope = Edmonds polymatroid + origin-adjoined Postnikov formula (Thawinrak Lem. 2.5)
   (∀ (m n : ℕ) (G : BipartiteGraph m n) (y : Fin m → ℕ),
     (pgPolymatroid G y).Valid ∧
     minkowskiPolytope G y = polymatroidPolytope (pgPolymatroid G y) ∧
@@ -453,8 +460,9 @@ def MainTheorem3Spec : Prop :=
 
 /-- **Main Theorem 4:** Exact $c \in \{0, 1, 2\}$ rank-2 independence $J$-polynomial formulas,
 self-contained Rodrigues + Rolle + Möbius proof of classical Jacobi real-rootedness (`c = 0`),
-explicit 6D magic-vs-real-rooted separation inside $\mathbf{1} \in P_G$, Problem 6.4 exact
-cycle-colored permutation integrality identities for $T_k$, $S_k$, and $P_G(\mathbf{y}) + [0, 1]^n$,
+explicit 6D magic-vs-real-rooted separation inside $\mathbf{1} \in P_G$, exact cycle-colored
+permutation integrality identities for the Problem 6.4 building blocks $T_k$, $S_k$ and
+cube-augmented polytopes $P_G(\mathbf{y}) + [0, 1]^n$ (without formalizing a $Q_\tau$ link),
 and reproduction of Thawinrak `Corollary 1.3` unconditional cube-augmentation magic positivity. -/
 def MainTheorem4Spec : Prop :=
   -- (4a) Exact c = 0, 1, 2 J-polynomial formulas
@@ -470,7 +478,7 @@ def MainTheorem4Spec : Prop :=
   (MinkowskiPolytopeContainsOne (circulantGraph 6 3) ∧
     ¬ IsMagicPositive 6 (pgEhrhartPoly (circulantGraph 6 3) (fun _ => 1)) ∧
     IsRealRooted (hStarPoly 6 (pgEhrhartPoly (circulantGraph 6 3) (fun _ => 1)))) ∧
-  -- (4d) Problem 6.4 exact cycle-colored permutation integrality for T_k, S_k, and P_G(y) + [0, 1]^n
+  -- (4d) Problem 6.4 building-block (T_k, S_k) & cube-augmented P_G(y) + [0, 1]^n cycle-colored integrality + Cor. 1.3 positivity
   (∀ k : ℕ, 1 ≤ k →
     Polynomial.C ((Nat.factorial (k + 1) : ℕ) : ℚ) * thawinrakT k = cyclePolyT k) ∧
   (∀ v k : ℕ,
@@ -495,7 +503,7 @@ def NonVacuitySpec : Prop :=
   (MinkowskiPolytopeContainsOne (circulantGraph 6 3) ∧
     (fun _ : Fin 6 => (1 : ℤ)) ∈ minkowskiLatticePoints (circulantGraph 6 3) (fun _ => 1) ∧
     latticePointCount (minkowskiPolytope (circulantGraph 6 3) (fun _ => 1)) 1 = 666) ∧
-  -- NV2: Minimal 15-edge acyclic counterexample path3_6
+  -- NV2: 15-edge directed-acyclic reflexive witness path3_6
   (MinkowskiPolytopeContainsOne (acyclicBand3Graph 6) ∧
     (∑ i : Fin 6, ((acyclicBand3Graph 6).neighbors i).card) = 15) ∧
   -- NV3: Positive magic witness (n = 3) and Remark 6.2 simplex counterexample (1 ∉ Δ_[3]^0)
@@ -516,9 +524,9 @@ def NonVacuitySpec : Prop :=
 
 /-! ### 7. Palomar Target Theorems (Proved in `PreorderFilter/Master.lean`) -/
 
-/-- **Main Theorem 1:** Independent proof of Postnikov Theorem 11.3 (zero custom axioms; standard
-    Lean axioms only), universal magic boundary laws, and universal infinite disproofs of the
-    bipartite `P_G` formulations of Thawinrak `Conjecture 6.1`. -/
+/-- **Main Theorem 1:** Origin-adjoined Postnikov enumeration formula (Thawinrak `Lemma 2.5`;
+    no custom axioms, standard Lean axioms only), universal ambient degree-`n` magic boundary laws,
+    and universal infinite disproofs of the bipartite `P_G` formulations of Thawinrak `Conjecture 6.1`. -/
 theorem mainTheorem1Spec : MainTheorem1Spec := by sorry
 
 /-- **Main Theorem 2:** Dimensional threshold for `Conjecture 6.1` (`n ≤ 3` positive,
@@ -532,9 +540,9 @@ theorem mainTheorem2Spec : MainTheorem2Spec := by sorry
 theorem mainTheorem3Spec : MainTheorem3Spec := by sorry
 
 /-- **Main Theorem 4:** Exact `c ≤ 2` `J`-formulas, classical `c = 0` Jacobi real-rootedness,
-    6D magic-vs-real-rooted separation on `C_6^(3)`, Problem 6.4 cycle-colored permutation
-    integrality for `T_k`, `S_k`, and `P_G(y) + [0, 1]^n`, and Thawinrak `Corollary 1.3`
-    cube-augmentation magic positivity. -/
+    6D magic-vs-real-rooted separation on `C_6^(3)`, exact cycle-colored permutation integrality
+    for the Problem 6.4 building blocks `T_k`, `S_k` and cube-augmented polytopes `P_G(y) + [0, 1]^n`
+    (without a formalized `Q_τ` link), and Thawinrak `Corollary 1.3` cube-augmentation magic positivity. -/
 theorem mainTheorem4Spec : MainTheorem4Spec := by sorry
 
 /-- **Non-Vacuity (`NV1`–`NV5`):** Concrete kernel-verified witnesses across all specifications. -/

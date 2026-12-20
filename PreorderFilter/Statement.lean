@@ -14,9 +14,10 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 ## Module 0: Proof-Free Formal Specification (`PreorderFilter/Statement.lean`)
 
 This proof-free specification module isolates every mathematical definition, concrete
-construction, and headline theorem statement resolving the two
-main open conjectures (`Conjecture 6.1` and `Conjecture 6.3`) and the integrality /
-cycle-colored permutation model of `Problem 6.4` from:
+construction, and headline theorem statement for our source-based formalization
+addressing `Conjecture 6.1`, `Conjecture 6.3`, and the building-block (`T_k`, `S_k`)
+and cube-augmented (`P_G(y) + [0, 1]^n`) cycle-colored permutation identities for
+`Problem 6.4` from:
 
 - **Primary Source:** Warut Thawinrak,
   *"Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond"*,
@@ -26,71 +27,100 @@ cycle-colored permutation model of `Problem 6.4` from:
 It uses **Mathlib-only imports** and contains **zero** local imports and **zero** proofs
 (`theorem` / `lemma` / `example` / `by` count = `0`), verified via
 `scripts/check_axioms.lean` (Tier 0 standalone `.olean` isolation). Every top-level `: Prop` specification
-is proved verbatim in `PreorderFilter/Master.lean`.
+is proved verbatim in `PreorderFilter/Master.lean` with no custom axioms, relying solely
+on Lean's permitted standard axioms `[propext, Classical.choice, Quot.sound]`.
 
-### Classical vs. New Attribution Split
+### Source-Based Provenance & Classical Attribution Split
 
-- **Prior Literature (explicitly credited and separated):**
-  - Ehrhart (1962) and Stanley (1980): Ehrhart polynomials and $h^*$-polynomials.
-  - Postnikov (2009, Thm. 11.3): lattice-point enumeration of generalized permutohedra
-    $P_G(\mathbf{y})$ via $G$-draconian sequences (reproved here from scratch without
-    axioms via `Finset.exists_min_image` cut-sum $w$-regular spanning trees).
+- **Prior & Classical Literature (explicitly credited and separated):**
+  - Ehrhart (1962) and Stanley (1980): Ehrhart polynomials and the classical binomial-basis
+    $h^*$-polynomial identity included in `MainTheorem3Spec` `(3a)` for self-containedness.
+  - Classical Jacobi polynomial real-rootedness (Szegő, *Orthogonal Polynomials*): real-rootedness
+    of $J_{a,b}(t)$ in `MainTheorem4Spec` `(4b)` follows by a fractional linear Möbius change of
+    variable from the real zeros of classical Jacobi polynomials and is given a self-contained
+    Rodrigues–Rolle–Möbius proof here.
+  - Postnikov (2009, Thm. 11.3, `doi:10.1093/imrn/rnn153`): Postnikov's original Theorem 11.3
+    counts lattice points in *trimmed* generalized permutohedra built from standard simplices
+    $\Delta_I = \operatorname{conv}\{e_k : k \in I\}$ without the origin. `MainTheorem1Spec` `(1a)`
+    proves the **origin-adjoined** enumeration formula (Thawinrak `Lemma 2.5`, for
+    $P_G(\mathbf{y}) = \sum y_i \Delta_{I_i}^0$ with $\Delta_I^0 = \operatorname{conv}(\{0\} \cup \{e_k : k \in I\})$)
+    from scratch with no custom axioms (relying solely on Lean's permitted standard axioms
+    `[propext, Classical.choice, Quot.sound]`, including classical decidability on finite sets)
+    via `Finset.exists_min_image` cut-sum $w$-regular spanning trees. Geometrically, adjoining
+    a $0$-th coordinate lifts $\Delta_I^0 \subset \mathbb{R}^n$ to $\Delta_{I \cup \{0\}} \subset \mathbb{R}^{n+1}$;
+    no separate Lean declaration for Postnikov's original trimmed formulation is compared.
   - Brändén (2006, Thm. 4.2) & Ferroni–Higashitani (2024): magic positivity and its
     implication of real-rootedness of $h^*$-polynomials.
   - Edmonds (1970) & Welsh (1976): integral polymatroids and matroid polytopes.
   - **Houshan Fu (`arXiv:2609.37439v2`, Nov 2026):** disproved Ferroni's conjecture for
     **matroid base polytopes** $B(M(4, 561, 600))$ and $B(M(4, a, a + 29))$ via
-    non-effective Bessel asymptotics. Fu's preprint studies exclusively base polytopes
-    $B(M) \subset \{\sum x_i = r\}$ and does not consider matroid independence polytopes
-    $I(M)$ or full-dimensional integral polymatroids. Our two strictly new advances on
-    `Conjecture 6.3` are: (i) the universal rank-2 parallel-class increment bridge
-    transferring non-real-rootedness to full-dimensional 0/1 matroid independence
-    polytopes $I(M)$ while lowering the parallel-class threshold from $c = 4$ to $c = 3$,
-    and (ii) upgrading non-effective Bessel asymptotics into a 0-axiom, completely
-    effective $\forall a \ge 10^{15}$ rational triangle-inequality certificate.
+    non-effective Bessel asymptotics (exclusively base polytopes $B(M) \subset \{\sum x_i = r\}$).
+    Fu's base-polytope work motivates our `Conjecture 6.3` investigation: in `MainTheorem3Spec`,
+    `(3c)`–`(3d)` establish exact $h^*$-polynomial coefficient identities with explicit additive
+    corrections linking full-dimensional $0/1$ $I(M)$ to connected codimension-1 base polytopes
+    $B(M \cup \{e_0\})$ ($s \ge 2$) and $B(M^{+\ell_0})$ ($s \ge 3$)—since an additive polynomial
+    can shift root locations, these identities do not transfer non-real-rootedness directly—while
+    separate self-contained Laguerre-inequality certificates (`(3e)`–`(3f)`, using no custom axioms;
+    permitted standard Lean axioms `[propext, Classical.choice, Quot.sound]` only) prove
+    non-real-rootedness directly for $I(M(3, 561, 600))$ and for all $a \ge 10^{15}$ via
+    $I(M(3, a, a + 29))$, exhibiting class size $c = 3$ with $c \in \{1, 2\}$ open.
   - Avila–Ferroni–Morales (`arXiv:2603.19194v2`, Apr 2026): magic positivity for
     Pitman–Stanley polytopes and sufficiently large parameter regimes.
   - Warut Thawinrak (`arXiv:2612.13314v1`, Dec 2026): magic positivity of preorder-filter
-    polytopes $Q_\tau(\mathbf{1}, \mathbf{v})$ (`Theorem 1`), explicit polynomials
+    polytopes $Q_\tau(\mathbf{1}, \mathbf{v})$ (`Theorem 1`), cube-augmentation magic positivity
+    (`Corollary 1.3`, reproduced/adapted in `MainTheorem4Spec` `(4d)`), explicit polynomials
     `T_k` / `S_k` (`Eq. (22)/(32)/(44)/(47)`), and Section 6 open problems
     (`Conjecture 6.1`, `Remark 6.2`, `Conjecture 6.3`, `Problem 6.4`).
 
 ### Rendered Source Conventions (`arXiv:2612.13314v1`)
 
-- **`Eq. (1)/(7)/(8)` (`eq:magic-expansion`, `eq:magic-Ehrhart`):**
-  For a polynomial $p(t)$ of degree $\le d$,
+- **`Eq. (1)/(7)/(8)` (`eq:magic-expansion`, `eq:magic-Ehrhart`) & Ambient Degree Convention:**
+  For any integer $d \ge \deg p$,
   $\operatorname{Mag}_d(p, w) = (1 - w)^d p(w / (1 - w)) = \sum_{k=0}^d p_k w^k (1 - w)^{d - k}$
-  satisfies $p(t) = \sum_{i=0}^d c_i t^i (1 + t)^{d - i}$; $p$ is *magic positive* iff
-  $c_i \ge 0$ for all $0 \le i \le d$.
+  satisfies $p(t) = \sum_{i=0}^d c_i t^i (1 + t)^{d - i}$; $p$ is *magic positive* in degree $d$
+  iff $c_i \ge 0$ for all $0 \le i \le d$. Throughout `MainTheorem1Spec`–`MainTheorem4Spec`,
+  `magicPoly n (pgEhrhartPoly G y)` uses the **ambient degree $n = |R|$** (number of right vertices,
+  always $\ge \deg \operatorname{Ehr}_G(\mathbf{y}; t)$ by `(1a)`), which coincides with the
+  intrinsic polytope dimension $\dim P_G(\mathbf{y})$ whenever $P_G(\mathbf{y})$ is full-dimensional
+  (in particular whenever $\mathbf{1} \in P_G$ and $y_i \ge 1$).
 - **`Eq. (9)–(10)` & `Def. 2.3` / `Lem. 2.5` (`eq:P_G`, `lem:postnikov`):**
   For a bipartite graph $G = (L \sqcup R, E)$ with $|L| = m$, $|R| = n$,
   $I_i = N_G(\ell_i) \subseteq [n]$, $\Delta_I^0 = \operatorname{conv}(\{0\} \cup \{e_k : k \in I\}) \subset \mathbb{R}^n$,
   and $P_G(\mathbf{y}) = \sum_{i=1}^m y_i \Delta_{I_i}^0 \subset \mathbb{R}^n$.
 - **`Conjecture 6.1` (`conj:general-PG`, p. 24):**
   Claimed that whenever $\mathbf{1} \in P_G$, $P_G(\mathbf{y})$ is magic positive for all
-  integers $y_1, \dots, y_m \ge 1$. Disproved universally in `MainTheorem1Spec`, with
-  sharp dimensional thresholds established in `MainTheorem2Spec`.
+  integers $y_1, \dots, y_m \ge 1$. Disproved for the bipartite $P_G$ formulations in
+  `MainTheorem1Spec` (including the directed-acyclic reflexive unit-weight $P_G$ family `path3_n`),
+  with the dimensional threshold ($n \le 3$ full positivity, $n \le 5$ $c_{n-1} \ge 0$ for square
+  unit-weight instances with $\mathbf{1} \in P_G$, and minimal $n = 6$ for $c_{n-1}(P_G) < 0$ in
+  that class) established in `MainTheorem2Spec`.
 - **`Conjecture 6.3` (`conj:general-polymatroid-real-roots`, p. 24):**
   Claimed that every integral polymatroid $P \subset \mathbb{R}^n$ has a real-rooted
-  $h^*$-polynomial. Disproved concretely (`I(M(3, 561, 600))`) and on an unconditional
-  effective infinite family (`∀ a ≥ 10^15, I(M(3, a, a + 29))`) in `MainTheorem3Spec`.
+  $h^*$-polynomial. Disproved at exhibited class size $c = 3$ concretely (`I(M(3, 561, 600))`)
+  and on an unconditional effective infinite family (`∀ a ≥ 10^15, I(M(3, a, a + 29))`) via
+  separate Laguerre certificates in `MainTheorem3Spec`.
 - **`Problem 6.4` (`prob:comb-magic`, p. 25):**
-  Combinatorial interpretation of $n!\, c_i$ in `MainTheorem4Spec` via exact cycle-colored
-  permutation polynomials for $(k + 1)! T_k(w)$, $k! S_k(w; v)$, and
-  $n! \operatorname{Mag}(P_G(\mathbf{y}) + [0, 1]^n, w)$.
+  `MainTheorem4Spec` `(4d)` establishes exact cycle-colored permutation integrality identities
+  for the building-block polynomials $(k + 1)! T_k(w)$ and $k! S_k(w; v)$ together with the
+  polytope-level formula for cube-augmented polytopes $n! \operatorname{Mag}_n(P_G(\mathbf{y}) + [0, 1]^n, w)$
+  (and reproduces Thawinrak `Corollary 1.3` magic positivity); it does **not** include a formalized
+  statement linking the scaled magic coefficients of general preorder-filter polytopes
+  $Q_\tau(\mathbf{1}, \mathbf{v})$ to those cycle-colored counts.
 
-### Explicitly Preserved Open Boundaries (Never Overclaimed)
+### Explicitly Preserved Open Boundaries & Unformalized Scope (Never Overclaimed)
 
 1. Full magic positivity of $P_G(\mathbf{y})$ in dimensions $n \in \{4, 5\}$ for interior
    coefficients $c_2, c_3$ and arbitrary $m > n, \mathbf{y} \ge 1$ (`MainTheorem2Spec`
-   proves $n \le 3$ completely and $c_{n-1}(P_G) \ge 0$ for all $n \le 5, m = n, \mathbf{y} = \mathbf{1}$).
+   proves $n \le 3$ completely and $c_{n-1}(P_G) \ge 0$ for all $n \le 5, m = n, \mathbf{y} = \mathbf{1}, \mathbf{1} \in P_G$).
 2. Whether uniform dilations $y_1, \dots, y_m \ge 2$ on all coordinates (e.g. $2 P_G$)
    restore magic positivity for arbitrary $G$ with $\mathbf{1} \in P_G$.
 3. Unconditional real-rootedness of $h^*(I(M(c, a, b)), t)$ for $c \in \{1, 2\}$ across
    all $1 \le a \le b$, and the minimal dimension $n < 1164$ of a general integral
    polymatroid counterexample to Conjecture 6.3.
-4. Direct bijective translation of our Problem 6.4 cycle-colored permutation model onto
-   a "lucky"-type statistic directly on $\tau$-parking words $\mathcal{W}_\tau$.
+4. Problem 6.4 scope: connecting the scaled magic coefficients of general preorder-filter
+   polytopes $Q_\tau(\mathbf{1}, \mathbf{v})$ to the cycle-colored permutation counts is not
+   formalized here, and separately, direct bijective translation onto a "lucky"-type statistic
+   on $\tau$-parking words $\mathcal{W}_\tau$ remains open.
 -/
 
 namespace PreorderFilter
@@ -395,12 +425,15 @@ noncomputable def cyclePolyS (v k : ℕ) : Polynomial ℚ :=
 
 /-! ### 6. Headline Theorem Specifications (Proved Verbatim in `PreorderFilter/Master.lean`) -/
 
-/-- **Main Theorem 1:** Self-contained real-polytope Postnikov Theorem 11.3 (`0` axioms),
-universal magic boundary laws and `n ≥ 2` `c_{n-1}` Euler-characteristic formula, and
-universal infinite disproofs of Thawinrak `Conjecture 6.1` (`C_n^(k)`, acyclic `path3_n`,
-and non-unit weighted `C_n^(3) ⊔ K_{1,1}`). -/
+/-- **Main Theorem 1:** Self-contained proof (no custom axioms; relying solely on Lean's
+permitted standard axioms `[propext, Classical.choice, Quot.sound]`) of the origin-adjoined
+Postnikov lattice-point enumeration formula (Thawinrak `Lemma 2.5`), universal ambient
+degree-`n` magic boundary laws (`n = |R|`) and `n ≥ 2` `c_{n-1}` Euler-characteristic formula,
+and universal infinite disproofs of the bipartite `P_G` formulations of Thawinrak
+`Conjecture 6.1` (`C_n^(k)`, unit-weight directed-acyclic `path3_n`, and non-unit weighted
+`C_n^(3) ⊔ K_{1,1}`). -/
 def MainTheorem1Spec : Prop :=
-  -- (1a) Real convex-hull polytope = Edmonds polymatroid + Postnikov Theorem 11.3
+  -- (1a) Real convex-hull polytope = Edmonds polymatroid + origin-adjoined Postnikov formula (Thawinrak Lem. 2.5)
   (∀ (m n : ℕ) (G : BipartiteGraph m n) (y : Fin m → ℕ),
     (pgPolymatroid G y).Valid ∧
     minkowskiPolytope G y = polymatroidPolytope (pgPolymatroid G y) ∧
@@ -445,10 +478,12 @@ def MainTheorem1Spec : Prop :=
       -(((Y : ℚ) - 1) * ((n : ℚ) * ((n : ℚ) - 5) / 6)) ∧
     ¬ IsMagicPositive (n + 1) (pgEhrhartPoly (circulantDisjointEdge n) (weightUnitLast n Y)))
 
-/-- **Main Theorem 2:** Sharp dimensional threshold for Conjecture 6.1:
-complete positive proof for all $n \in \{1, 2, 3\}$ (arbitrary $m$, arbitrary $\mathbf{y} \ge 1$),
-and complete nonnegativity of $c_{n-1}(P_G)$ for all $n \in \{2, 3, 4, 5\}$ ($m = n, \mathbf{y} = \mathbf{1}$),
-pinning $n = 6$ as the exact minimal dimension (for $m = n, \mathbf{y} = \mathbf{1}$) for $c_{n-1}(P_G) < 0$. -/
+/-- **Main Theorem 2:** Dimensional threshold for Conjecture 6.1:
+complete positive proof for all $n \in \{1, 2, 3\}$ (arbitrary $m$, arbitrary $\mathbf{y} \ge 1$,
+$\mathbf{1} \in P_G$), and complete nonnegativity of $c_{n-1}(P_G)$ for all $n \in \{2, 3, 4, 5\}$
+(square $m = n$, unit weights $\mathbf{y} = \mathbf{1}$, $\mathbf{1} \in P_G$), pinning $n = 6$
+as the exact minimal dimension specifically for $c_{n-1}(P_G) < 0$ among square, unit-weight
+instances with $\mathbf{1} \in P_G$ (full magic positivity in $n \in \{4, 5\}$ remains open). -/
 def MainTheorem2Spec : Prop :=
   (∀ (m n : ℕ) (G : BipartiteGraph m n) (y : Fin m → ℕ),
     1 ≤ n → n ≤ 3 → MinkowskiPolytopeContainsOne G → (∀ i, 1 ≤ y i) →
@@ -459,13 +494,15 @@ def MainTheorem2Spec : Prop :=
   (MinkowskiPolytopeContainsOne (circulantGraph 6 3) ∧
     (magicPoly 6 (pgEhrhartPoly (circulantGraph 6 3) (fun _ => 1))).coeff 5 = -1)
 
-/-- **Main Theorem 3:** Universal rank-2 matroid independence–base bridge (extending
-Houshan Fu `arXiv:2609.37439v2` base-polytope machinery to full-dimensional 0/1 integral
-polymatroids with threshold $c = 4 \to 3$), concrete disproof of Thawinrak `Conjecture 6.3`
-via $I(M(3, 561, 600)) \subset \mathbb{R}^{1164}$, and unconditional effective infinite family
-disproof for all $a \ge 10^{15}$ via $I(M(3, a, a + 29))$. -/
+/-- **Main Theorem 3:** Classical Ehrhart–Stanley `h*` binomial-basis identity `(3a)`, closed-form
+`h*(I(M))` `(3b)`, exact `h*`-polynomial coefficient identities with explicit additive corrections
+linking full-dimensional `I(M)` to connected codimension-1 base polytopes `(3c)`–`(3d)` (motivated
+by Houshan Fu `arXiv:2609.37439v2`), and separate Laguerre-inequality certificates disproving
+Thawinrak `Conjecture 6.3` concretely via $I(M(3, 561, 600)) \subset \mathbb{R}^{1164}$ and
+unconditionally for all $a \ge 10^{15}$ via $I(M(3, a, a + 29))$ at exhibited class size $c = 3$
+($c \in \{1, 2\}$ open). -/
 def MainTheorem3Spec : Prop :=
-  -- (3a) Exact h*-polynomial binomial-basis characterization
+  -- (3a) Classical Ehrhart-Stanley h*-polynomial binomial-basis characterization
   (∀ (d : ℕ) (p : Polynomial ℚ), p.natDegree ≤ d →
     ∀ t : ℕ, p.eval (t : ℚ) =
       ∑ j ∈ Finset.range (d + 1),
@@ -510,9 +547,11 @@ def MainTheorem3Spec : Prop :=
       ¬ IsRealRooted (hStarPoly (3 + a + (a + 29)) ehr))
 
 /-- **Main Theorem 4:** Exact $c \in \{0, 1, 2\}$ rank-2 independence $J$-polynomial formulas,
-unconditional $c = 0$ Rodrigues + Rolle real-rootedness, explicit 6D magic-vs-real-rooted
-separation inside $\mathbf{1} \in P_G$, and Problem 6.4 exact cycle-colored permutation
-integrality model for $T_k$, $S_k$, and $P_G(\mathbf{y}) + [0, 1]^n$. -/
+self-contained Rodrigues + Rolle + Möbius proof of classical Jacobi real-rootedness ($c = 0$),
+explicit 6D magic-vs-real-rooted separation inside $\mathbf{1} \in P_G$, exact cycle-colored
+permutation identities for the Problem 6.4 building blocks $T_k$, $S_k$ and cube-augmented
+polytopes $P_G(\mathbf{y}) + [0, 1]^n$ (without formalizing a $Q_\tau(\mathbf{1}, \mathbf{v})$
+link), and reproduction of Thawinrak `Corollary 1.3` unconditional cube-augmentation magic positivity. -/
 def MainTheorem4Spec : Prop :=
   -- (4a) Exact c = 0, 1, 2 J-polynomial formulas
   (∀ a b : ℕ, 1 ≤ a → a ≤ b →
@@ -521,13 +560,13 @@ def MainTheorem4Spec : Prop :=
     rank2IndepHStarPoly (threeClassMap 2 a b) =
       jacobiHypergeom (a + 2) (b + 2) - Polynomial.X * jacobiHypergeom (a + 1) (b + 1) -
         Polynomial.C 3 * Polynomial.X - Polynomial.C ((a + b : ℕ) : ℚ) * Polynomial.X ^ 2) ∧
-  -- (4b) Universal c = 0 real-rootedness via Rodrigues + Rolle + Möbius pullback
+  -- (4b) Classical c = 0 Jacobi real-rootedness via Rodrigues + Rolle + Möbius pullback
   (∀ a b : ℕ, 1 ≤ a → a ≤ b → IsRealRooted (jacobiHypergeom a b)) ∧
   -- (4c) Explicit 6D separation inside 1 ∈ P_G: C_6^(3) fails magic positivity yet h* IS real-rooted
   (MinkowskiPolytopeContainsOne (circulantGraph 6 3) ∧
     ¬ IsMagicPositive 6 (pgEhrhartPoly (circulantGraph 6 3) (fun _ => 1)) ∧
     IsRealRooted (hStarPoly 6 (pgEhrhartPoly (circulantGraph 6 3) (fun _ => 1)))) ∧
-  -- (4d) Problem 6.4 exact cycle-colored permutation integrality for T_k, S_k, and P_G(y) + [0, 1]^n
+  -- (4d) Problem 6.4 building-block (T_k, S_k) & cube-augmented P_G(y) + [0, 1]^n cycle-colored integrality + Cor. 1.3 positivity
   (∀ k : ℕ, 1 ≤ k →
     Polynomial.C ((Nat.factorial (k + 1) : ℕ) : ℚ) * thawinrakT k = cyclePolyT k) ∧
   (∀ v k : ℕ,
@@ -552,7 +591,7 @@ def NonVacuitySpec : Prop :=
   (MinkowskiPolytopeContainsOne (circulantGraph 6 3) ∧
     (fun _ : Fin 6 => (1 : ℤ)) ∈ minkowskiLatticePoints (circulantGraph 6 3) (fun _ => 1) ∧
     latticePointCount (minkowskiPolytope (circulantGraph 6 3) (fun _ => 1)) 1 = 666) ∧
-  -- NV2: Minimal 15-edge acyclic counterexample path3_6
+  -- NV2: 15-edge directed-acyclic reflexive witness path3_6
   (MinkowskiPolytopeContainsOne (acyclicBand3Graph 6) ∧
     (∑ i : Fin 6, ((acyclicBand3Graph 6).neighbors i).card) = 15) ∧
   -- NV3: Positive magic witness (n = 3) and Remark 6.2 simplex counterexample (1 ∉ Δ_[3]^0)
